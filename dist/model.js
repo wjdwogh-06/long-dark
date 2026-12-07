@@ -4,7 +4,7 @@ const clamp=(x,a=0,b=1)=>max(a,min(x,b)),dist=(a,b)=>hypot(a.x-b.x,a.y-b.y),rad=
 function rng(a){return ()=>{a=(Math.imul(1664525,a)+1013904223)>>>0;return a/4294967296}}
 const start=780,dawn=2070,deadline=2280;
 function fresh(endless=false){
- return {v:3,base:0,loft:false,stoveBank:{},stashes:{},found:{},materials:{},tools:{},endless,t:start,x:0,y:-27,dir:0,tilt:0,inside:false,room:-18,core:37,wet:2,water:86,food:88,rest:89,stam:100,fire:0,wood:0,rations:2,bottle:2,fish:0,cooked:0,parts:[false,false],radio:false,visited:false,collected:{},target:0,meters:0,low:37,used:0,shelf:0,vent:false,falls:0,ended:'',freq:floor(Math.random()*67)+16}
+ return {v:3,base:0,loft:false,stoveBank:{},stashes:{},found:{},materials:{},tools:{},endless,t:start,x:0,y:-27,dir:0,tilt:0,inside:false,room:-18,core:37,wet:2,water:86,food:88,rest:89,stam:100,fire:0,wood:0,rations:2,bottle:2,fish:0,cooked:0,meat:0,roast:0,gut:0,hooks:2,torches:1,torch:0,hand:'none',cond:100,aff:{bleed:0,sprain:0,poison:0},fishXP:0,best:{},holes:{},parts:[false,false],radio:false,visited:false,collected:{},target:0,meters:0,low:37,used:0,shelf:0,vent:false,falls:0,ended:'',freq:floor(Math.random()*67)+16}
 }
 function climate(s){
  let m=s.t%1440,d=day(s.t),shift=s.endless?sin((d-1)*2)*55:0;
@@ -36,7 +36,11 @@ function ambient(s,c=climate(s),e=exposure(s)){
  let t=s.inside?s.room:c.temp+shelterEffect(s.x,s.y).warm-.005*max(0,height(s.x,s.y)-60),v=e*c.wind;
  return {t,v,chill:v<5?t:13.12+.6215*t-11.37*v**.16+.3965*t*v**.16}
 }
-function loadKg(s){return materialMass(s)+3.6+1.8*s.wood+.3*s.rations+.45*s.bottle+.58*s.fish+.44*s.cooked+(s.radio?0:1.6*s.parts[0]+.7*s.parts[1])}
+// 배낭 무게(kg/개). 생선·고기는 0.5kg 토막 단위, 구우면 수분이 빠져 0.45kg.
+const carry={wood:1.8,rations:.3,bottle:.45,fish:.5,cooked:.45,meat:.5,roast:.45,gut:.1,hooks:.02,torches:.4};
+// 음식: [열량 게이지 +점수(1점≈25kcal), 날로 먹을 때 식중독 확률]
+const FOOD={rations:[24,0],cooked:[5.5,0],roast:[9,0],fish:[5.5,.55],meat:[9,.7]};
+function loadKg(s){let kg=materialMass(s)+3.6;for(let k in carry)kg+=(s[k]||0)*carry[k];return kg+(s.radio?0:1.6*s.parts[0]+.7*s.parts[1])}
 function next(s){return !s.visited?0:s.endless?-1:!s.parts[0]?1:!s.parts[1]?2:!s.radio||s.t<dawn?0:3}
 function available(s,i){return i>=places.length?(!s.collected[i]||s.t>=s.collected[i]):i===1||i===2?!s.parts[i-1]:true}
 function tick(s,minutes,mode,e=exposure(s)){
@@ -65,28 +69,42 @@ function tick(s,minutes,mode,e=exposure(s)){
   s.balance=watts+fire*48+wild*310-loss;
   s.core=clamp(s.core+dt*s.balance*60/225000,28,37.15);
   s.low=min(s.low,s.core);
-  s.food-=dt*(watts*.00060);
-  s.water-=dt*((sleep?.059:.092)+act*.072+fire*.009);
+  let A=s.aff||(s.aff={bleed:0,sprain:0,poison:0});
+  s.food=max(0,s.food-dt*(watts*.00060));
+  s.water=max(0,s.water-dt*((sleep?.059:.092)+act*.072+fire*.009+(A.poison>0?.07:0)));
   s.rest=clamp(s.rest+dt*(sleep?.215:-(.073+.056*act)),0,100);
   s.stam=clamp(s.stam+dt*(mode==='run'?-9:mode==='walk'?3:7),0,100);
+  // 상태(Condition, %/시간): 바닥난 욕구·저체온·출혈이 깎고, 모두 괜찮으면 천천히 회복. 0%가 되면 끝.
+  let hurt=0,why='',top=0;const harm=(v,w)=>{if(v>top){top=v;why=w}hurt+=v};
+  harm(s.water<=0?2.1:0,'탈수');harm(s.food<=0?1.05:0,'굶주림');harm(s.rest<=0?1.05:0,'탈진');
+  harm(s.core<35.2?7*(35.2-s.core)**1.5:0,'저체온');harm(A.bleed?18*A.bleed:0,'출혈');
+  let sick=A.poison>0?3.5:0,heal=!hurt&&!sick&&s.core>36&&s.water>0&&s.food>0&&s.rest>0?(sleep?2.4:.6):0;
+  s.cond=clamp((s.cond??100)+dt*(heal-hurt)/60,0,100);
+  if(sick&&s.cond>15)s.cond=max(15,s.cond-dt*sick/60); // 식중독은 15% 아래로는 깎지 않는다
+  if(A.poison>0)A.poison=max(0,A.poison-dt);
+  if(A.sprain>0)A.sprain=max(0,A.sprain-dt*(sleep?1.6:act?.35:1));
+  if(why)s.harm=why;
   s.t+=dt;
-  s.ended=s.core<=32?'저체온':s.water<=0?'탈진 · 수분 부족':s.food<=0?'탈진 · 열량 부족':s.rest<=0?'탈진 · 수면 부족':!s.endless&&s.t>=deadline?'구조 시간 초과':'';
+  s.ended=s.core<=30?'저체온':s.cond<=0?(s.harm||'상태 악화'):!s.endless&&s.t>=deadline?'구조 시간 초과':'';
  }
 }
 function consume(s,key){
- if(!s[key]||s.ended)return;
+ if(!s[key]||s.ended)return '';
  s[key]--;
- if(key==='bottle')s.water=min(100,s.water+31);
- else s.food=min(100,s.food+(key==='cooked'?36:29))
+ if(key==='bottle'){s.water=min(100,s.water+31);return ''}
+ let [pts,risk]=FOOD[key]||[20,0];s.food=min(100,s.food+pts);
+ if(risk&&Math.random()<risk){s.aff.poison=max(s.aff.poison||0,600);return 'poison'}
+ return ''
 }
 function task(s,k,i){
- let duration={wood:s.tools?.axe?11:s.tools?.saw?14:22,part:34,water:31,cook:26,fish:24,tune:19,fire:4}[k];
- if(k==='wood'){s.wood+=2;s.collected[i]=s.endless?s.t+2880:1e8}
+ let raw=(s.fish||0)+(s.meat||0),duration={wood:s.tools?.axe?11:s.tools?.saw?14:22,part:34,water:31,cook:6+3*raw,tune:19,fire:4,torch:5}[k];
+ s.herbFound=false;
+ if(k==='wood'){s.wood+=2;s.collected[i]=s.endless?s.t+2880:1e8;if(Math.random()<.35){s.materials.herb=(s.materials.herb||0)+1;s.herbFound=true}}
+ if(k==='torch'){s.wood--;s.torches=(s.torches||0)+1}
  if(k==='part'){s.parts[i-1]=true;s.rations++;s.bottle=min(4,s.bottle+1)}
  if(k==='fire'){if(s.wood)s.wood--;else s.shelf--;s.used++;s.fire+=148}
- if(k==='cook'){s.cooked++;s.fish--}
+ if(k==='cook'){s.cooked+=s.fish||0;s.roast=(s.roast||0)+(s.meat||0);s.fish=0;s.meat=0}
  if(k==='water')s.bottle=min(4,s.bottle+2);
- if(k==='fish'&&i)s.fish++;
  if(k==='tune')s.radio=true;
  tick(s,duration,k==='wood'?'chop':'idle')
 }

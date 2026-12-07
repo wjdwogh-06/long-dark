@@ -194,9 +194,9 @@ function construct(b){
  }
 }
 // Each building retains a separate stove clock and inventory.
-const materialNames={scrap:'고철',fuel:'연료',skin:'가죽',herb:'약초',arrows:'화살',bottle:'물',wood:'장작',rations:'비상식량',fish:'생송어',cooked:'구운 송어'};
-const mass={scrap:.37,fuel:.48,skin:.42,herb:.06,arrows:.07,bottle:.45,wood:1.8,rations:.30,fish:.58,cooked:.44};
-const toolNames={axe:'도끼',saw:'톱',bow:'활',liner:'가죽 내피',spikes:'아이젠',rack:'배낭 프레임'};
+const materialNames={scrap:'고철',fuel:'연료',skin:'가죽',herb:'약초(마른 이끼)',arrows:'화살',bottle:'물',wood:'장작',rations:'비상식량',fish:'생선 토막',cooked:'구운 생선',meat:'날고기 토막',roast:'구운 고기',gut:'내장(미끼)',hooks:'낚싯바늘',torches:'횃불'};
+const mass={scrap:.37,fuel:.48,skin:.42,herb:.06,arrows:.07,bottle:.45,wood:1.8,rations:.30,fish:.5,cooked:.45,meat:.5,roast:.45,gut:.1,hooks:.02,torches:.4};
+const toolNames={axe:'도끼',saw:'톱',bow:'활',liner:'가죽 내피',spikes:'아이젠',rack:'배낭 프레임',hooks:'낚싯바늘',arrows:'화살'};
 function materialMass(s){return ['scrap','fuel','skin','herb','arrows'].reduce((v,k)=>v+(s.materials?.[k]||0)*mass[k],0)}
 const capacity=s=>s.tools?.rack?23:18;
 function qty(k){return s[k]??(s.materials[k]||0)}
@@ -208,6 +208,10 @@ function migrate(){
  s.collected={};s.v=3;s.base=0;s.loft=false;s.stoveBank={};s.materials={};s.tools={};s.found={};s.stashes={};
  s.target=next(s);toast('새 지형으로 옮겼어. 산장에서 기존 장비와 진행을 이어 가자.',4)
  }
+ // 3.1 생존 시스템 기본값(예전 저장 파일 호환)
+ s.cond??=100;s.aff||={bleed:0,sprain:0,poison:0};s.best||={};s.holes||={};
+ for(let [k,v] of [['meat',0],['roast',0],['gut',0],['hooks',2],['torches',1],['torch',0],['fishXP',0]])s[k]??=v;
+ if(!['none','stone','bow','torch'].includes(s.hand))s.hand='none';
  prefs.first=true;routeCache=null;lastProps=null
 }
 function openBase(b,cross){
@@ -258,6 +262,7 @@ function currentAction(){
  let a=candidates().filter(p=>dist(p,s)<2.32&&priority(p)<3.26).sort((p,q)=>priority(p)-priority(q))[0];
  if(a)return {text:actions[a.kind][1],ico:actions[a.kind][0],fn:()=>useStation(a)};
  if(s.inside)return;
+ let w=wildAction();if(w)return w;
  if(s.camp?.fuel>0&&dist(s,s.camp)<2.42)return {ico:'fire',text:'모닥불',fn:campMenu};
  let b=tile(s.x,s.y).pois.find(p=>enclosed(p)&&dist(p,s)<2.2&&relAt(p,s.x,s.y).y<0);
  if(b)return {text:'들어가기',ico:'home',fn:()=>openBase(b,false)};
@@ -279,7 +284,7 @@ function useStation(p){
  return salvage(b.idx)
  }
  if(k==='stash')return storage(b.idx);
- if(k==='fish')return takeSite(4);
+ if(k==='fish')return startFishing(b);
  if(k==='scout'){s.scouted=true;save();atlas(true);return}
  if(k==='seat')return bunk(b);
  ({fire:stove,exit:leave,signal:radio,rest:bed,bench:craft})[k]()
@@ -314,22 +319,27 @@ function transfer(i,k,v){
  if(v<0&&k==='bottle'&&s.bottle>=4)return toast('물은 4병까지 들 수 있어.');
  adjustItem(k,-v);a[k]=(a[k]||0)+v;save();storage(i)
 }
-const blueprints={liner:[{skin:2,herb:1},'보온력 향상'],spikes:[{scrap:2,skin:1},'얼음 위 미끄러짐 감소'],rack:[{scrap:3},'최대 중량 23 kg']};
+// 도구는 한 번 만들면 끝, 소모품(give)은 만들 때마다 개수가 늘어난다.
+const blueprints={liner:[{skin:2,herb:1},'보온력 향상'],spikes:[{scrap:2,skin:1},'얼음 위 미끄러짐 감소'],rack:[{scrap:3},'최대 중량 23 kg'],
+ hooks:[{scrap:1},'낚싯바늘 2개 · 줄이 끊기면 하나 잃음',['hooks',2],15],arrows:[{wood:1,scrap:1},'화살 3개 · 토끼·늑대 사냥',['arrows',3],25]};
 function supplies(items){return Object.entries(items).map(([k,v])=>materialNames[k]+' ×'+v).join(' · ')}
 function materials(){return (supplies(s.materials)||'제작 재료 없음')+'<br>'+(Object.keys(s.tools).map(k=>toolNames[k]).join(' · ')||'도구 없음')}
 function craft(){
- panel('make','산장 작업대',note(materials())+Object.entries(blueprints).map(([k,[cost,help]])=>{
- let ok=Object.entries(cost).every(([i,x])=>qty(i)>=x);
- return row('cog',toolNames[k]+' · '+help,supplies(cost),"makeGear('"+k+"')",s.tools[k]?'보유':ok?'제작 · 35분':'재료 부족',s.tools[k]||!ok)
- }).join('')+note('차고지·벌목장·댐에서 고철을, 망루·추락기에서 가죽을 찾을 수 있습니다.'))
+ panel('make','산장 작업대',note(materials())+Object.entries(blueprints).map(([k,[cost,help,give,mins]])=>{
+ let ok=Object.entries(cost).every(([i,x])=>qty(i)>=x),own=!give&&s.tools[k];
+ return row(give?(k==='hooks'?'hook':'bow'):'cog',toolNames[k]+' · '+help,supplies(cost)+(give?' · 보유 '+qty(give[0]):''),"makeGear('"+k+"')",own?'보유':ok?'제작 · '+(mins||35)+'분':'재료 부족',own||!ok)
+ }).join('')+note('고철: 차고지·벌목장·댐·폐허 · 가죽: 망루·추락기·토끼·늑대 · 약초(마른 이끼): 땔감을 모을 때 가끔'))
 }
 function makeGear(k){
- for(let [item,n] of Object.entries(blueprints[k][0]))adjustItem(item,-n);
- s.tools[k]=true;tick(s,35,'idle');if(s.ended)return endGame();save();craft()
+ let [cost,,give,mins]=blueprints[k];
+ if(!Object.entries(cost).every(([i,x])=>qty(i)>=x))return;
+ for(let [item,n] of Object.entries(cost))adjustItem(item,-n);
+ if(give)adjustItem(give[0],give[1]);else s.tools[k]=true;
+ tick(s,mins||35,'idle');if(s.ended)return endGame();save();craft()
 }
 const rewards={
- yard:[{scrap:3,wood:1},'axe'],garage:[{scrap:3,fuel:2},'saw'],dam:[{scrap:4,fuel:1,rations:2}],
- plane:[{rations:3,skin:2,fuel:2}],lookout:[{arrows:3,skin:2,herb:2},'bow'],cave:[{herb:1,rations:1}],ruin:[{wood:1,scrap:1}]
+ yard:[{scrap:3,wood:1},'axe'],garage:[{scrap:3,fuel:2,hooks:2},'saw'],dam:[{scrap:4,fuel:1,rations:2,hooks:2}],
+ plane:[{rations:3,skin:2,fuel:2,herb:2}],lookout:[{arrows:5,skin:2,herb:2},'bow'],cave:[{herb:2,rations:1,torches:1}],ruin:[{wood:1,scrap:2,herb:1}]
 };
 function lootReady(b){
  if(b.idx===1||b.idx===2)return available(s,b.idx);
@@ -339,7 +349,7 @@ function salvage(i){
  let p=places[i],[loot,tool]=rewards[p.type];
  if(!lootReady(p))return;
  panel('loot',p.name,note(supplies(loot)+(tool?' · '+toolNames[tool]:''))+
- '<p>'+(tool==='bow'?'활과 화살은 수집 장비입니다. 이 버전에는 야생동물 사냥이 없습니다.':tool?'도구를 얻으면 나무를 더 빨리 자릅니다.':'산장에 옮기거나 길에서 사용할 수 있습니다.')+'</p>'+cta('챙기기 · 12분','gather('+i+')'))
+ '<p>'+(tool==='bow'?'활은 손 도구로 골라 쓴다. 누르고 있으면 당기고, 떼면 쏜다. 토끼는 한 발, 늑대는 두 발.':tool?'도구를 얻으면 나무를 더 빨리 자릅니다.':'산장에 옮기거나 길에서 사용할 수 있습니다.')+'</p>'+cta('챙기기 · 12분','gather('+i+')'))
 }
 function gather(i){
  let b=places[i],[loot,tool]=rewards[b.type];

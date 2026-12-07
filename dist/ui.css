@@ -135,3 +135,31 @@ body.play #shade{background:radial-gradient(ellipse,transparent 58%,#08182933),l
 .panel:has(.atlas3){padding:5px 12px;width:min(710px,100%)}.panel:has(.atlas3) .summary{height:36px;margin-bottom:1px}
 .atlas3{gap:12px}.overview,.key3,#detail3{font-size:12px;margin:3px 0}.mapInfo{width:43%}.mapInfo .cta{margin:5px 0;height:39px}.smallbtn{margin-top:0}.caption3{display:none}
 }
+/* 3.1 · 조작·생존 시스템 */
+#hud{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hud button,#stick{touch-action:none}
+#vitals .cond b{color:#ff8a8a}
+#vitals .cond svg{color:#ff6b6b}
+#vitals .aff{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#b3261e;padding:1px 6px;margin-left:5px;border-radius:2px;vertical-align:2px}
+#hand,#use{display:none}
+#hand{right:var(--edge);bottom:calc(5% + 128px);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1623338f;border:1px solid #fff8;font-size:11px;line-height:1.1;padding:4px}
+#hand small,#use small{display:block;font-size:11px;margin-top:2px}
+#use{right:calc(var(--edge) + 60px);bottom:5%;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#2a1a12b0;border:1px solid #ff8a55;color:#fff;font-size:11px;padding:4px}
+#use[hidden],#hand[hidden]{display:none!important}
+.touch #hand{right:max(6vw,var(--edge));bottom:calc(8% + 120px)}
+.touch #use{right:calc(max(6vw,var(--edge)) + 70px);bottom:8%;width:70px;height:70px}
+.touch #auto{bottom:calc(8% + 182px)}
+#stick.float{position:fixed;transition:none}
+#stick.sprint{border-color:var(--orange);box-shadow:0 0 0 3px #ff6a3055}
+#stick.sprint i{background:#ff6a30aa}
+.meter{height:22px;background:#0a1924;position:relative;margin:18px 0;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,#ff6a30,#ffb347)}
+.meter.big{height:34px}
+.cta.hit{height:84px;font-size:24px;justify-content:center;touch-action:manipulation}
+#fcv{width:100%;aspect-ratio:640/300;display:block;background:#03111b;margin-top:6px}
+.fishline{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d5e0e7;margin-top:10px;min-height:42px}
+.fishline #fclock{color:var(--mute);white-space:nowrap}
+.cta.reel{height:74px;font-size:20px;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.fishsub .row{border-top:0;color:var(--mute)}
+.cta.reel.wait{opacity:.45}
+@media(max-aspect-ratio:1/1){.touch #vitals{top:max(17.5%,150px);flex-wrap:wrap;row-gap:4px}.touch #vitals .cond b{font-size:17px}#vitals .aff{font-size:10px;padding:0 4px}.touch #objective{top:max(27%,222px)}}
