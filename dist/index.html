@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101e2a"><title>WHITEOUT · 알래스카 겨울 생존</title><link rel="preload" href="img/cover.webp" as="image"><link rel="stylesheet" href="ui.css?v=31"></head>
+<body>
+<div id="back"></div>
+<canvas id="world"></canvas><canvas id="fx"></canvas><div id="shade"></div>
+<main id="home">
+<header><div class="location"><svg width="48" height="36" viewBox="0 0 54 36"><path fill="currentColor" d="M0 31 16 10 20 16 30 1 53 31 38 20 41 28 29 14 32 16 29 7 18 25 17 20 10 30 13 21Z"/><path fill="#ff6b35" d="m23 31 5-9 7 9z"/></svg><span>데날리 산맥<small>63°04′ N &nbsp;151°00′ W</small></span></div><div id="tools"></div></header>
+<section id="mainMenu">
+<div class="brand"><div class="eyebrow">ALASKA <b></b></div><h1><img src="img/logo.png" alt="WHITEOUT"></h1><div class="subtitle">알래스카 겨울 생존 <b class="stamp">설원 · 3.0</b></div></div>
+<nav id="options"></nav></section>
+<footer><span class="edition"><em>///</em> &nbsp; DENALI</span><div id="weather"></div></footer>
+</main><div id="hud" hidden>
+<div id="scene"></div><div id="compass"></div><div id="bar"></div>
+<button id="vitals" aria-label="몸 상태와 배낭" onclick="pack()"></button>
+<div id="objective"></div><div id="markers"></div><div id="dot"></div><button id="action" onclick="interact()"></button>
+<button id="auto" onclick="autoWalk()">자동 걷기</button><div id="stick"><i></i></div><button id="run" onclick="toggleRun()"></button>
+<div id="keys"></div><div id="hot"></div><div id="indoor"></div></div>
+<div id="layer" hidden></div><div id="toast" role="status"></div>
+<script src="model.js?v=31"></script><script src="three.min.js?v=31"></script><script src="region.js?v=31"></script><script src="engine.js?v=31"></script><script src="expedition.js?v=31"></script><script src="valley.js?v=31"></script><script src="render.js?v=31"></script><script src="frontier.js?v=31"></script><script src="atlas.js?v=31"></script><script src="game.js?v=31"></script>
+</body></html>
