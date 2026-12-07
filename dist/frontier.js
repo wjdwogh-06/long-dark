@@ -170,13 +170,17 @@ function construct(b){
  for(let j=-6;j<6;j++)B(j*9,.062,0,4,.009,.17,brass,3);
  cache(0,2.99,.053)
  }else if(k==='ship'){
- let old=group(n,0,.51,-8.6);old.rotation.x=.209;old.rotation.z=.054;
- soft(old,[0,1.18,0],[31.35,6.11,8.7],0x7d443b,10,.59,null,.037,20);
- box(old,[0,3.676,0],[23,.45,7.87],slate,4);box(old,[-5,5.864,0],[6.6,4.4,5.49],0xc4bda4,10);
- for(let i=0;i<4;i++)box(old,[-7.4+i*1.54,6.64,2.78],[1.14,1,.13],coal,4);
- rod(old,[3,3.7,0],[4,13.3,0],.21,.139,olive,4);
- box(old,[-5,8.112,0],[7.04,.164,5.7],cold,14);
- C(0,8,29,8.22);cache(0,0)
+ // 강을 내려오다 얼음에 갇힌 화물 바지선: 납작한 선체, 갑판 위 컨테이너와 드럼통, 선미 조타실
+ let old=group(n,0,.12,-8.6);old.rotation.x=.045;old.rotation.z=.07;
+ soft(old,[0,.75,0],[25.5,2.6,8.4],0x6f3f33,10,.42,null,.03,18);
+ box(old,[0,2.08,0],[24.2,.3,7.9],slate,4);box(old,[0,2.3,0],[24.4,.14,8.1],cold,14);
+ for(let u of [-1,1])box(old,[0,2.55,u*3.95],[24,.5,.18],0x5b3a30,4);
+ box(old,[-2.5,3.5,1.5],[6.06,2.44,2.44],0xae4c29,4);box(old,[-2.5,4.78,1.5],[6.1,.14,2.48],cold,14);
+ box(old,[4.2,3.5,-1.4],[6.06,2.44,2.44],0x3f6273,4);box(old,[4.2,4.78,-1.4],[6.1,.14,2.48],cold,14);
+ for(let i=0;i<6;i++)rod(old,[-8+i*.75,2.25,-2.6+(i%2)*.8],[-8+i*.75,3.15,-2.6+(i%2)*.8],.3,.3,i%3?0x3c5a3e:0xb76828,4,10);
+ box(old,[10.2,3.6,0],[3.4,2.9,4.2],0xc4bda4,10);for(let i=0;i<3;i++)box(old,[8.48,4.25,-1.2+i*1.2],[.05,.8,.9],coal,4);
+ box(old,[10.2,5.12,0],[3.7,.16,4.5],cold,14);rod(old,[11,5.2,0],[11,8.4,0],.08,.05,olive,4);
+ C(0,8,24.5,8.3);cache(0,0)
  }else if(k==='plane'){
  let g=group(n,0,1.09,-6.83);g.rotation.z=.24;g.rotation.x=-.195;
  soft(g,[0,0,0],[1.83,2.1,9.7],0xcc4925,4,.83);
@@ -216,7 +220,7 @@ function openBase(b,cross){
  if(first){s.visited=true;s.shelf=2;s.target=next(s)}
  sceneChange();save();hud();tone(260,.35,.4,true);
  if(first)panel('shelter','개울 산장',note('왼쪽 계단 위에 침대가 있습니다. 1층 오른쪽에 작업대와 수납함, 안쪽에 난로와 무전기가 있습니다.')+
- '<p>'+(s.endless?'호수 위의 빙사에서 송어를 낚고 외곽 초소를 오가며 겨울을 버티자.':'배터리는 남쪽 수송선에, 안테나는 북쪽 송신탑에 있다. 지도에서 길을 고르자.')+'</p>'+cta('산장 둘러보기','closeUI()'))
+ '<p>'+(s.endless?'호수 위의 빙사에서 송어를 낚고 외곽 초소를 오가며 겨울을 버티자.':'배터리는 남서쪽 호수의 얼어붙은 바지선에, 안테나는 북쪽 송신탑에 있다. 지도에서 길을 고르자.')+'</p>'+cta('산장 둘러보기','closeUI()'))
 }
 function outdoors(){
  s.inside=s.loft=false;if(s.target===s.base)s.target=next(s);
@@ -347,4 +351,23 @@ function gather(i){
 }
 function fuelStove(){
  s.materials.fuel--;s.fire+=96;tick(s,3,'idle');if(s.ended)return endGame();save();stove()
+}
+
+// 닫힌 도로가 강 협곡을 건너는 다리: 철제 트러스 난간, 눈 덮인 나무 상판, 콘크리트 교각
+function buildBridges(){
+ for(let g of bridges){
+  let P=g.pts,m=P[floor(P.length/2)],n=group(world3,m.x,0,-m.y);n.center=g.deck;n.radius=hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)/2+20;
+  for(let k=0;k<P.length-1;k++){
+   let a=P[k],b=P[k+1],cx=(a.x+b.x)/2-m.x,cy=(a.y+b.y)/2-m.y,len=hypot(b.x-a.x,b.y-a.y),yaw=Math.atan2(b.x-a.x,-(b.y-a.y)),nx=(b.y-a.y)/len,ny=-(b.x-a.x)/len,d=g.deck;
+   box(n,[cx,d-.32,-cy],[6.4,.42,len+.06],0x6b5546,1,[0,yaw,0]);
+   box(n,[cx,d-.08,-cy],[6.2,.08,len+.06],0xeef4f6,14,[0,yaw,0]);
+   for(let u of [-1,1]){
+    box(n,[cx+nx*3.25*u,d+.62,-(cy+ny*3.25*u)],[.12,.1,len+.04],0x3c444c,4,[0,yaw,0]);
+    box(n,[cx+nx*3.25*u,d+1.12,-(cy+ny*3.25*u)],[.16,.14,len+.04],0x3c444c,4,[0,yaw,0]);
+    box(n,[cx+nx*3.25*u,d+1.21,-(cy+ny*3.25*u)],[.2,.06,len+.04],0xeef4f6,14,[0,yaw,0]);
+    if(k%2===0)rod(n,[a.x-m.x+nx*3.25*u,d-.1,-(a.y-m.y+ny*3.25*u)],[a.x-m.x+nx*3.25*u,d+1.2,-(a.y-m.y+ny*3.25*u)],.07,.07,0x3c444c,4,6)
+   }
+   if(k%6===3){let gnd=surface(a.x,a.y);if(d-gnd>2.5)for(let u of [-1,1])rod(n,[a.x-m.x+nx*2.2*u,gnd-1,-(a.y-m.y+ny*2.2*u)],[a.x-m.x+nx*2.2*u,d-.5,-(a.y-m.y+ny*2.2*u)],.55,.5,0x7d828c,10,10)}
+  }
+ }
 }

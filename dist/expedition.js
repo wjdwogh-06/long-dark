@@ -113,7 +113,7 @@ function moveActor(dt,now){
  let first=prefs.first,vel=hypot(vx,vy),direct=moving&&vel>.15?atan2(vx,vy):heading;
  if(first)heading=s.dir;else heading=rad(heading+rad(direct-heading)*(1-exp(-dt*9)));
  s.heading=heading;actor.rotation.y=-heading;
- actor.room=+s.inside;actor.position.set(s.x,groundAt(s.x,s.y),-s.y);
+ actor.room=+s.inside;actor.position.set(s.x,groundAt(s.x,s.y),-s.y);s.gz=actor.position.y;
  gait+=(clamp(vel/1.9)-gait)*(1-exp(-dt*9));
  pace+=((running&&moving?1:0)-pace)*(1-exp(-dt*7));
  travel=(travel+vel*dt*(3.91-1.32*pace))%TAU;

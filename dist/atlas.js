@@ -61,7 +61,7 @@ function relief(){
  for(let j=0,k=0;j<1500;j++)for(let i=0;i<1500;i++,k+=4){
  let x=i-750,y=900-j,h=surface(x,y),dx=surface(x+1,y)-h,dy=surface(x,y+1)-h,grad=hypot(dx,dy),l=lake(x,y);
  let value=clamp((dx-dy)*.54,-.51,.41)+clamp(h/215)*.74+.09*r();
- let c=(h< -10||l<.992)?(weakIce(x,y)?[160,85,76]:[47,129,158]):[69+121*value,96+107*value,104+113*value];
+ let c=(l<.992)?(weakIce(x,y)?[160,85,76]:[47,129,158]):[69+121*value,96+107*value,104+113*value];
  let contour=min(abs(h%10),10-abs(h%10))<min(.85,grad*.74)&&h>3;
  for(let n=0;n<3;n++)im.data[k+n]=c[n]*(contour?.76:1)+(r()-.5)*6;
  im.data[k+3]=255
@@ -69,8 +69,7 @@ function relief(){
  q.putImageData(im,0,0);q.translate(750,900);q.scale(1,-1);
  q.fillStyle='#061f25aa';for(let t of forest)q.fillRect(t.x-1.5,t.y-2,3.5,4.5);
  q.strokeStyle='#82c9df';q.lineWidth=4;q.beginPath();for(let y=-176;y<=310;y+=3)q.lineTo(creek(y),y);q.stroke();
- for(let [x,y,w,h] of pockets){q.beginPath();q.ellipse(x,y,w,h,0,0,TAU);q.strokeStyle='#ffad90';q.lineWidth=2;q.stroke()}
- q.lineCap=q.lineJoin='round';
+  q.lineCap=q.lineJoin='round';
  for(let {pts,type} of traceLines){
  linePath(q,pts);q.lineWidth=type===1?9:6;q.strokeStyle='#193040';q.stroke();
  q.lineWidth=type===1?5.5:3.38;q.strokeStyle=['#d9dac9','#f1bf73','#efdaae','#faf5e9','#eefbff','#deded1'][type];

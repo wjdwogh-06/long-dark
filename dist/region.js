@@ -1,15 +1,89 @@
 // Editable scenario. Metres from the southwest corner; +Y is north.
 // x,y mark a trail junction. yaw is the bearing from junction into the building.
+// ---- 자연 지형: 노이즈 기반 언덕, 산줄기, 강·호수 수계 ----
+const NP=new Uint8Array(512);{let r=rng(9137),p=[...Array(256).keys()];for(let i=255;i>0;i--){let j=floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)NP[i]=p[i&255]}
+function pn(x,y){let X=floor(x),Y=floor(y),a=x-X,b=y-Y;X&=255;Y&=255;
+ const f=t=>t*t*t*(t*(t*6-15)+10),g=(h,u,v)=>((h&1)?-u:u)+((h&2)?-v:v);
+ let aa=NP[NP[X]+Y],ab=NP[NP[X]+Y+1],ba=NP[NP[X+1]+Y],bb=NP[NP[X+1]+Y+1],u=f(a),v=f(b);
+ let x1=g(aa,a,b)+(g(ba,a-1,b)-g(aa,a,b))*u,x2=g(ab,a,b-1)+(g(bb,a-1,b-1)-g(ab,a,b-1))*u;return (x1+(x2-x1)*v)*.72}
+function fbm(x,y,o=4){let t=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){t+=a*pn(x*f,y*f);n+=a;a*=.5;f*=2.03}return t/n}
+function ridge(x,y,o=4){let t=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){let v=1-abs(pn(x*f,y*f)*1.5);t+=a*v*v;n+=a;a*=.5;f*=2.07}return t/n}
+const ease=x=>clamp(x)**2*(3-2*clamp(x));
+// 강: 북서 설원에서 협곡을 따라 내려와 댐(저수지)을 지나 호수로 든다. 호수 물은 동쪽 협곡으로 빠져나간다.
+const rivers=[
+ {pts:[[-430,885],[-452,805],[-497,735],[-486,655],[-518,565],[-497,478],[-511,392],[-503,318],[-505,254],[-502,196],[-512,118],[-499,38],[-503,-42],[-480,-120],[-441,-198],[-406,-258],[-381,-300]],src:66,dam:254},
+ {pts:[[388,-312],[446,-338],[514,-382],[590,-412],[668,-455],[770,-505]],src:0}
+];
+for(let R of rivers){
+ let crv=new THREE.CatmullRomCurve3(R.pts.map(([x,y])=>new THREE.Vector3(x,y,0)));R.len=crv.getLength();
+ R.samp=crv.getSpacedPoints(Math.ceil(R.len/3)).map((p,i,a)=>({x:p.x,y:p.y,s:i/(a.length-1)*R.len}));
+ if(R.dam){let d=R.samp.reduce((b,p)=>abs(p.y-R.dam)+abs(p.x+505)*.2<abs(b.y-R.dam)+abs(b.x+505)*.2?p:b);R.sDam=d.s;R.sRes=R.samp.find(p=>p.y<455).s}
+}
+function riverWidth(R,s){
+ let n=1+.22*pn(s*.031+(R.dam?3:9),.5);
+ if(!R.dam)return (9+7*clamp(1-s/120))*n;
+ let res=s>R.sRes-40&&s<R.sDam?ease((s-R.sRes+40)/60)*(1-ease((s-R.sDam+50)/50)):0;
+ return (s<R.sDam?7.5:9+5*clamp((s-R.sDam-250)/300))*n+26*res*(1+.25*pn(s*.02,2.5));
+}
+function riverLevel(R,s){
+ if(!R.dam)return -.4*clamp(s/400);
+ if(s<R.sRes)return 14+(R.src-14)*(1-s/R.sRes)**1.4;
+ if(s<R.sDam)return 14;
+ return 2.2*(1-clamp((s-R.sDam)/(R.len-R.sDam)));
+}
+// 강까지의 거리를 3m 격자에 미리 새겨 둔다 (빠른 조회용)
+const RG=501,rivD=new Float32Array(RG*RG).fill(1e4),rivS=new Float32Array(RG*RG),rivI=new Uint8Array(RG*RG);
+rivers.forEach((R,ri)=>{for(let p of R.samp){let i0=round((p.x+750)/3),j0=round((p.y+600)/3);
+ for(let j=j0-34;j<=j0+34;j++)for(let i=i0-34;i<=i0+34;i++){if(i<0||j<0||i>500||j>500)continue;let k=j*RG+i,d=hypot(i*3-750-p.x,j*3-600-p.y);if(d<rivD[k]){rivD[k]=d;rivS[k]=p.s;rivI[k]=ri}}}});
+function riverAt(x,y){
+ let a=clamp((x+750)/3,0,499.999),b=clamp((y+600)/3,0,499.999),i=floor(a),j=floor(b),u=a-i,v=b-j,k=j*RG+i;
+ let d=(rivD[k]*(1-u)+rivD[k+1]*u)*(1-v)+(rivD[k+RG]*(1-u)+rivD[k+RG+1]*u)*v;if(d>110)return null;
+ let kk=round(b)*RG+round(a),R=rivers[rivI[kk]],s=rivS[kk];return {d,s,R,w:riverWidth(R,s),L:riverLevel(R,s)}
+}
+function lakeShape(x,y){let a=atan2((y+306)/151,(x-4)/397);return hypot((x-4)/397,(y+306)/151)*(1+.3*fbm(x*.0058+20,y*.0058-4,3)-.07*sin(3*a+.6)+.05*sin(5*a+2.1))+.8*fbm(x*.0085+7,y*.0085-3,3)*(.3+.7*abs(sin(a)))+.045*fbm(x*.026,y*.026,2)-.16*exp(-(((x+334)/34)**2+((y+386)/24)**2))}
+function lake(x,y){let l=lakeShape(x,y),r=riverAt(x,y);return r?min(l,r.d/r.w):l}
+function waterLevel(x,y){let r=riverAt(x,y);return r&&r.d/r.w<lakeShape(x,y)?r.L:0}
+// 얇은 얼음: 물이 드나드는 곳(개울 어귀, 강 어귀, 출구, 샘) 근처의 불규칙한 띠
+const pockets=[[10,-186,30,24],[-362,-286,28,22],[366,-304,32,24],[132,-372,22,18]];
+function weakIce(x,y){if(lake(x,y)>.985)return false;for(let [a,b,w,h] of pockets){let q=((x-a)/w)**2+((y-b)/h)**2;if(q<1.6&&q<1+.55*fbm(x*.06+a,y*.06+b,2))return true}return false}
+const creek=y=>-28+17*sin(y*.028)-.124*y;
+// 가장자리 가까운 장소는 산줄기 사이 골짜기(노치)에 앉힌다
+const rimNotch=[[-627,377],[656,377],[-579,3],[560,54],[530,-197],[404,-458]];
+function natural(x,y){
+ let hill=(cx,cy,w,h,H)=>H*exp(-(((x-cx)/w)**2+((y-cy)/h)**2));
+ let h=23+8.5*fbm(x*.0055+1.3,y*.0055-2.1)+3.2*fbm(x*.021,y*.021,3)+.9*fbm(x*.09,y*.09,2);
+ h+=hill(-170,40,118,75,22)+hill(93,214,89,86,24)+hill(318,58,95,116,32)+hill(609,374,105,127,53);
+ let high=ease((y-308)/470);
+ h+=high*(88+30*ridge(x*.0042+3.1,y*.0042+.7)+12*fbm(x*.012,y*.012,3))+hill(74,783,179,201,94)+hill(-271,707,74,144,59)+hill(354,624,124,93,44);
+ // 지도 가장자리는 들쭉날쭉한 산줄기로 닫는다
+ // 둥근 모서리 + 큰 굴곡: 네모난 테두리 대신 골짜기를 감싸는 산줄기
+ let ex=abs(x)-(648+60*fbm(y*.0055+(x>0?3:8),x*.004+.3,3)+390*fbm(y*.0021+(x>0?17:23),1.9,2)),es=-y-(488+64*fbm(x*.0052+11,y*.004+.6,3)+300*fbm(x*.0022+31,2.7,2)),en=y-(846+34*fbm(x*.008,4,2));
+ let Rc=y<0?150:90,qx=ex+Rc,qy=(y<0?es:en)+Rc,dd=hypot(max(qx,0),max(qy,0))+min(max(qx,qy),0)-Rc;
+ for(let [px,py] of rimNotch)dd-=120*exp(-((x-px)**2+(y-py)**2)/6400);
+ let rim=ease(dd/(y>600?62:118));
+ h+=rim*(62+46*ridge(x*.009+5,y*.009-2))*(.75+.25*fbm(x*.02,y*.02,2));
+ h-=7.3*exp(-((x-creek(y))**2)/150)*ease((318-y)/39)*ease((y+177)/24);
+ let r=riverAt(x,y),l=lakeShape(x,y),wl=0;
+ if(r){
+  // 협곡 고원: 서쪽 강을 따라 땅을 돋운 뒤 깎아 내린다
+  if(r.R.dam)h+=16*(1-ease((r.d-42)/52))*ease((r.s-80)/120)*(1-ease((r.s-r.R.sDam-300)/160));
+  let wall=r.R.dam?7+9*(.5+.5*fbm(r.s*.02,1.7,2)):14,t=ease((r.d-r.w)/wall),carve=r.L+(h-r.L)*(.12*t+.88*t*t);
+  if(h>r.L)h=min(h,carve);
+  if(r.d/r.w<l){l=r.d/r.w;wl=r.L}
+ }
+ h=clamp(h,-13,320);
+ return wl+(h-wl)*ease((l-.99)/.41)
+}
 const catalog=[
  ['H','개울 산장','home',750,585,0,15,'1층 난로·무전기·작업대·수납함 / 2층 침대'],
- ['B','좌초한 수송선','ship',432,223,245,13,'선체 아래 화물 · 무전기 배터리'],
+ ['B','얼음에 갇힌 바지선','ship',432,223,245,13,'강을 내려오다 얼어붙은 화물 바지선 · 무전기 배터리'],
  ['T','백봉 송신탑','mast',823,1365,0,18,'정상 보급함 · 예비 안테나'],
  ['R','구조 공터','rescue',1030,538,0,0,'교신 후 구조 신호'],
  ['F','가운데 빙사','fish',719,345,155,10,'얼음낚시 · 주철 난로'],
  ['A','서릿재 초소','base',429,1036,312,13,'북서 전진 기지 · 침대·난로'],
  ['D','삼나무 초소','base',1266,403,92,14,'남동 전진 기지 · 침대·난로'],
  ['C','바람굴','cave',549,1162,348,14,'고갯길 아래 · 안쪽으로 갈수록 방풍'],
- ['E','갈림굴','cave',874,1157,112,16,'백봉 굽잇길 · 깊이에 따른 방풍'],
+ ['E','갈림굴','cave',874,1157,340,16,'백봉 굽잇길 · 깊이에 따른 방풍'],
  ['I','푸른얼음굴','cave',1007,1290,19,16,'북동 절벽 · 깊이에 따른 방풍'],
  ['J','메아리굴','cave',134,968,310,14,'협곡 서안 · 깊이에 따른 방풍'],
  ['O','방앗간 터','ruin',614,806,270,10,'허물어진 벽 · 가려진 구석에 모닥불'],
@@ -38,26 +112,26 @@ const via={a:[733,922],b:[730,1077],d:[332,854],e:[161,854],f:[1088,801],g:[703,
 // 0 footpath, 1 closed road, 2 cleared power line, 3 ridge trail, 4 ice stakes, 5 reeds.
 const links=[
  ['HU',0,802,593,828,641],['HO',0,688,615,665,660,676,714,633,769],
- ['OU',0,731,782,803,797],['Oa',0,626,876,686,885],['Ua',0,851,828,779,861],
+ ['Oa',0,626,876,686,885],
  ['ab',3,699,972,710,1004,758,1045],['bC',3,655,1081,609,1135],['bE',3,790,1102,854,1115],
  ['Em',3,805,1172,775,1201],['mT',3,680,1250,791,1269,881,1292,862,1317,768,1332],
  ['Cm',3,621,1177,631,1205],['TI',3,912,1360,962,1312],['IN',3,1042,1224,1083,1209],
  ['NE',3,1041,1128,956,1190,917,1198],['Nn',3,1157,1102,1223,1082],
- ['An',3,502,992,610,976,695,943,785,945,886,989,1016,955,1147,987],
- ['AC',3,479,1076,492,1142],['OA',0,548,890,478,949],
+ 
+ ['AC',3,479,1076,492,1142],
  ['AW',1,448,949,406,874],['Wd',1,366,843],['dX',1],['Xe',1],['eJ',1,133,891],
  ['eV',1,123,768,155,678],['Vp',1,189,534],['pM',1,285,472,317,542],
- ['MW',1,326,617,323,705,357,755],['Mu',1,427,609,463,667],['Wu',1,428,799,448,733],
+ ['Mu',1,427,609,463,667],['Wu',1,428,799,448,733],
  ['uO',0,557,731,601,738],['uH',1,577,663,638,582,712,581],
  ['Mh',1,386,528],['hP',5,483,490],['Pg',5,647,490],['Hg',0,715,551,726,511],
  ['HR',2,825,543,879,565,984,542],['gR',5,787,469,926,476],['Rj',5,1035,458],
  ['Uf',2,900,787,991,752],['fL',2,1136,848],
- ['fR',2,1046,718,1089,637],['Ln',2,1201,926,1247,986],['nS',0,1339,1034],['LS',0,1276,886,1362,903],
+ ['fR',2,1046,718,1089,637],['Ln',2,1201,926,1247,986],['nS',0,1339,1034],
  ['LQ',2,1276,791,1259,726],['RQ',0,1171,541,1226,624],['QD',2,1255,596,1292,522,1244,471],
  ['jD',0,1191,382],['DY',0,1248,297,1162,222],['Yl',5,1085,147,1011,174],
  ['lk',5,798,125,721,157],['kB',5,518,175],['Bh',5,354,293,397,392],
  ['PG',4,559,413],['GB',4,467,293],['GF',4,595,370],['gF',4,721,399],
- ['FK',4,844,365,927,343],['Kj',4,1054,351],['Kl',4,951,246],['Fk',4,691,277,693,223]
+ ['FK',4,844,365,927,343],['Kj',4,1054,351],
 ].filter(e=>e[1]>=0);
 // Local transform into the shared engine frame.
 const local=(x,y)=>({x:x-750,y:y-600}),nodes={},trails=[],zoneById={};
@@ -84,6 +158,26 @@ for(let [k,type,...coords] of links){
  addTrail(k,type,pts)
 }
 // All major crossings are explicit nodes. Pads get their own short access track.
+// 호숫길·물가 갈림목은 새 호숫가 선을 따라 물 밖으로 민다
+function inRiver(x,y){let r=riverAt(x,y);return r&&r.d<r.w*1.25&&r.d/r.w<lakeShape(x,y)}
+function toShore(p,margin=1.1){for(let k=0;k<60&&lake(p.x,p.y)<margin&&!inRiver(p.x,p.y);k++){let dx=p.x-4,dy=p.y+306,l=hypot(dx,dy)||1;p.x+=dx/l*3;p.y+=dy/l*3}return p}
+for(let e of trails)if(e.type===5){for(let i=0;i<e.pts.length;i++){let p=e.pts[i];if(lake(p.x,p.y)<1.06&&!(i===0&&zoneById[e.a.key])&&!(i===e.pts.length-1&&zoneById[e.b.key]))toShore(p,1.06)}}
+// 닫힌 도로가 강 협곡을 건너는 곳에는 다리를 놓는다
+const bridges=[];
+for(let e of trails){
+ if(e.type!==1)continue;let P=e.pts,n=P.length,i=0;const wet=k=>lake(P[k].x,P[k].y)<1&&!(abs(P[k].x+505)<64&&abs(P[k].y-254)<10),H=k=>natural(P[k].x,P[k].y);
+ while(i<n){if(!wet(i)){i++;continue}let a=i;while(i<n&&wet(i))i++;let b=i-1,rA=-99,rB=-99;
+  for(let k=max(0,a-24);k<=a;k++)rA=max(rA,H(k));for(let k=b;k<=min(n-1,b+24);k++)rB=max(rB,H(k));
+  let deck=min(rA,rB),A=a,B=b;while(A>0&&H(A)<deck-.4)A--;while(B<n-1&&H(B)<deck-.4)B++;
+  let pts=P.slice(A,B+1);pts.forEach(q=>q.bridge=true);
+  let xs=pts.map(q=>q.x),ys=pts.map(q=>q.y);bridges.push({pts,deck:deck+.3,box:[min(...xs)-6,min(...ys)-6,max(...xs)+6,max(...ys)+6],low:min(...pts.map((q,k)=>H(A+k)))})}
+}
+function bridgeHit(x,y){
+ for(let g of bridges){let [x0,y0,x1,y1]=g.box;if(x<x0||y<y0||x>x1||y>y1)continue;let best=1e9;
+  for(let k=0;k<g.pts.length-1;k++){let a=g.pts[k],b=g.pts[k+1],vx=b.x-a.x,vy=b.y-a.y,t=clamp(((x-a.x)*vx+(y-a.y)*vy)/(vx*vx+vy*vy||1)),d=hypot(x-a.x-vx*t,y-a.y-vy*t);best=min(best,d)}
+  if(best<4.2)return {g,d:best}}
+ return null
+}
 const traceLines=trails.concat(places.filter(b=>b.offset).map(b=>({type:0,pts:Array.from({length:11},(_,i)=>pointAt(b,0,(i-10)*b.offset/10))})));
 const sites=places.slice(),logs=[],objs=[],solid=[],forest=[],tiles=new Map();
 const kmCell=(x,y)=>floor(x/48)+floor(y/48)*128;
@@ -95,36 +189,26 @@ function tile(x,y){
 function spread(x,y,r,fn){
  for(let j=floor((y-r)/48);j<=floor((y+r)/48);j++)for(let i=floor((x-r)/48);i<=floor((x+r)/48);i++)fn(tile(i*48,j*48))
 }
-const lake=(x,y)=>hypot((x-4)/397,(y+306)/151)+.059*sin(x*.024+1)*cos(y*.017);
-const pockets=[[-143,-329,62,48],[96,-344,78,53],[123,-193,40,23]];
-function weakIce(x,y){return pockets.some(([a,b,w,h])=>((x-a)/w)**2+((y-b)/h)**2<1)}
-const creek=y=>-28+17*sin(y*.028)-.124*y,ravine=y=>-505+10*sin((y-254)*.013);
-const ease=x=>clamp(x)**2*(3-2*clamp(x));
-function natural(x,y){
- let l=lake(x,y);
- let hill=(cx,cy,w,h,H)=>H*exp(-(((x-cx)/w)**2+((y-cy)/h)**2));
- let h=23+6*cos(y*.016-x*.012)+5*sin(x*.022+y*.009)+2.8*sin(x*.061)*cos(y*.046)+.7*sin(y*.149+x*.067);
- h+=hill(-170,40,118,75,22)+hill(93,214,89,86,24)+hill(318,58,95,116,32)+hill(609,374,105,127,53);
- let high=ease((y-308)/470);
- h+=high*(99+18*cos(x*.023)+12*sin(y*.019+x*.032))+hill(74,783,179,201,94)+hill(-271,707,74,144,59)+hill(354,624,124,93,44);
- h+=80*ease((abs(x)-654)/131)+43*ease((-y-498)/103);
- h-=7.3*exp(-((x-creek(y))**2)/150)*ease((318-y)/39)*ease((y+177)/24);
- let r=abs(x-ravine(y)),v=ease((y+90)/113)*ease((810-y)/230);
- h=h*(1-v*(1-ease((r-29)/35)))-13*v*(1-ease((r-25)/32));
- return clamp(h,-13,220)*ease((l-.99)/.41)
-}
 const RES=501,heights=new Float32Array(RES*RES),pathmask=new Uint8Array(RES*RES);
 function grid(x,y){return clamp(round((x+750)/3),0,500)+501*clamp(round((y+600)/3),0,500)}
 function rasterTerrain(){
  for(let b of places){
- b.level=b.type==='dam'?27:natural(b.bx,b.by);if(b.type==='mast')b.level=229;if(b.id==='P')b.level=12;
+ b.level=b.type==='dam'?27:natural(b.bx,b.by);if(b.type==='mast')b.level=max(b.level,natural(b.bx,b.by));if(b.id==='P')b.level=max(3,b.level);if(b.type==='cave'){let m=pointAt(b,0,-5);b.level=natural(m.x,m.y)}
  b.pad=['yard','garage','ship','plane','mast'].includes(b.type)?24:b.type==='cave'?17:12;
  spread(b.bx,b.by,b.type==='dam'?110:b.pad+35,t=>t.pois.push(b))
  }
  for(let j=0;j<=500;j++)for(let i=0;i<=500;i++){
  let x=i*3-750,y=j*3-600,h=natural(x,y);
  for(let b of tile(x,y).pois){
- if(b.type==='dam'){if(abs(x+505)>46)h+=(27-h)*(1-ease((abs(x+505)-78)/24))*(1-ease((abs(y-254)-8)/26));continue}
+ if(b.type==='dam'){if(abs(x+505)>22)h+=(27-h)*(1-ease((abs(x+505)-78)/24))*(1-ease((abs(y-254)-8)/26))*ease((abs(x+505)-22)/6);continue}
+ if(b.type==='cave'){
+  // 동굴은 언덕 비탈에 판다: 굴 안쪽 통로와 입구 앞마당만 평평하게, 나머지는 굴을 덮는 둔덕
+  let p=relAt(b,x,y);
+  if(abs(p.x)<2.7&&p.y>-3&&p.y<15.6){h=b.level;continue}
+  if(p.y<1.5){let a=hypot(p.x,min(0,p.y));h+=(b.level-h)*(1-ease((a-7)/14));continue}
+  let G=exp(-((p.x/16)**2+((p.y-8)/18)**2)),target=b.level+(13+2.4*fbm(x*.08,y*.08,2))*G*ease((p.y-1.5)/3.5);
+  if(target>h)h+=(target-h)*min(1,G*2.4);continue
+ }
  let d=hypot(x-b.bx,y-b.by);if(d<b.pad+32)h+=(b.level-h)*(1-ease((d-b.pad)/32))
  }
  heights[j*501+i]=h
@@ -137,14 +221,14 @@ function rasterTerrain(){
  let sum=new Float32Array(heights.length),weight=new Float32Array(sum.length),maxW=new Float32Array(sum.length);
  for(let e of trails){
  let hs=e.pts.map(p=>surface(p.x,p.y)),avg=hs.map((z,i)=>{let t=0;for(let k=-4;k<=4;k++)t+=hs[clamp(k+i,0,hs.length-1)];return t/9});
- const level=v=>zoneById[v.key]?.level??(['d','e'].includes(v.key)?27:surface(v.x,v.y));
+ const level=v=>{let z=zoneById[v.key];return z&&z.type!=='cave'?z.level:['d','e'].includes(v.key)?27:surface(v.x,v.y)};
  let first=level(e.a),last=level(e.b);
  for(let i=0;i<avg.length;i++){
  let t=i/(avg.length-1),l=clamp((t-.07)/.86),base=first+(last-first)*l;
  avg[i]=base+(avg[i]-base)*sin(t*PI)*(e.type===3?.21:.33)
  }
  for(let i=0;i<avg.length;i++){
- let p=e.pts[i];if(abs(p.x+505)<77&&abs(p.y-254)<20)continue;
+ let p=e.pts[i];if(abs(p.x+505)<77&&abs(p.y-254)<20||p.bridge)continue;
  let gx=round((750+p.x)/3),gy=round((600+p.y)/3);
  for(let b=-5;b<=5;b++)for(let a=-5;a<=5;a++){
  let x=(gx+a)*3-750,y=(gy+b)*3-600,dis=hypot(x-p.x,y-p.y);
@@ -160,7 +244,8 @@ function surface(x,y){
 }
 rasterTerrain();
 function atDam(x,y){return abs(x+505)<61&&abs(y-254)<4.32}
-const height=(x,y)=>atDam(x,y)?27.05:surface(x,y);
+function onDeck(g){return typeof s==='undefined'||!s||s.gz==null||s.gz>g.deck-3}
+function height(x,y){if(atDam(x,y))return 27.05;let h=surface(x,y);if(bridges.length){let q=bridgeHit(x,y);if(q&&q.d<3.3&&onDeck(q.g))return max(h,q.g.deck)}return h}
 function sector(x,y){
  if(y>470)return x< -132?'서릿재':x>267?'구름대 능선':'백봉 설산';
  if(x< -322&&y> -146)return y>330?'댐 상류':y<100?'끊긴 도로':'메아리 협곡';
@@ -170,7 +255,8 @@ function sector(x,y){
 function populate(){
  let r=rng(6883),reserved=(x,y,m=0)=>tile(x,y).pois.some(b=>b.type==='dam'?abs(y-254)<9&&abs(x+505)<68:hypot(x-b.bx,y-b.by)<b.pad+m);
  function add(type,x,y,h,c=0,id=-1,angle=r()*TAU){
- let o={x,y,z:height(x,y),type,c,h,id,angle};objs.push(o);tile(x,y).objs.push(o);
+ let z=height(x,y);if(type==='rock'){let d=.42*h;for(let k=0;k<6;k++)z=min(z,height(x+d*sin(k*1.047),y+d*cos(k*1.047))+.08*h)}
+ let o={x,y,z,type,c,h,id,angle};objs.push(o);tile(x,y).objs.push(o);
  if(c){solid.push(o);spread(x,y,max(18,c*3),t=>t.near.push(o))}
  if(['spruce','pine','dead'].includes(type))forest.push(o)
  }
@@ -185,7 +271,8 @@ function populate(){
  let n=e.pts.length,kind=e.type;
  for(let i=4;i<n-3;i+=kind===2?14:kind===1?8:10){
  let p=e.pts[i],next=e.pts[i+1],a=atan2(next.x-p.x,next.y-p.y),side=e.type===1?4.0:2.65,x=p.x+cos(a)*side,y=p.y-sin(a)*side;
- if(reserved(x,y,-4))continue;
+ if(reserved(x,y,-4)||e.pts.slice(max(0,i-4),i+5).some(q=>q.bridge))continue;
+ {let q=bridges.length&&bridgeHit(x,y);if(q&&q.d<10)continue}
  let t=kind===2?'pole':kind===3?'cairn':kind===1?'rail':kind===5&&lake(x,y)<1.25?'reed':'stake';
  add(t,x,y,1,t==='rail'||t==='reed'?0:t==='cairn'?.34:.09,-1,-a)
  }}
@@ -196,10 +283,11 @@ function populate(){
  let steep=hypot(height(x+1,y)-z,height(x,y+1)-z);
  if(steep>.62||r()<.124||z>173){
  if(r()>.62)continue;
- let h=(.45+r()**2.6*(steep>.62?10:3.4));
+ let h=(.45+r()**2.6*(steep>.62?10:3.4));if(steep>1.5)h=min(h,1.2+r()*2.4);
  add('rock',x,y,h,.5*h);continue
  }
- let density=(x>330?.71:y>420?.31:.48)+.31*sin(x*.049)*cos(y*.041);
+ // 숲은 덩어리로: 빽빽한 숲, 성긴 숲, 빈 들판이 섞이게
+ let density=(x>330?.64:y>420?.28:.44)+2.7*fbm(x*.0068+40,y*.0068-12,3)+.6*fbm(x*.028,y*.028,2);
  if(abs(x-creek(y))<3&&y<330&&y>-176||r()>density)continue;
  let t=r(),h=4.3+r()*(x>330?17:11.8);
  add(t<.6?'pine':t<.92?'spruce':'dead',x,y,h,.022*h);
@@ -234,6 +322,7 @@ function groundAt(x,y){
 }
 function blocked(x,y){
  if(x< -750||x>750||y< -600||y>900)return true;
+ {let q=bridges.length&&bridgeHit(x,y);if(q&&q.d>=3.3&&onDeck(q.g)&&surface(x,y)<q.g.deck-1.5)return true}
  if(abs(x+505)<58&&abs(y-254)>3.99&&abs(y-254)<5.5)return true;
  for(let b of tile(x,y).pois){
  let p=relAt(b,x,y);

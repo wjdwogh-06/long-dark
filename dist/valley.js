@@ -288,8 +288,8 @@ function drawLandscapeTexture(){
  for(let j=0;j<501;j++)for(let i=0;i<501;i++){
  let x=i*3-750,y=j*3-600,k=j*501+i;
  let l=lake(x,y),steep=abs(heights[k+1]-heights[k])+abs(heights[k+501]-heights[k]);
- let col=weakIce(x,y)?'#50859f':l<.988?'#9ec8d6':heights[k]<-10?'#5d93a6':steep>2.9?(r()<.43?'#60616a':'#888d96'):null;
- if(col){q.fillStyle=col;q.fillRect(x-1.65,y-1.65,3.36,3.36)}
+ if(weakIce(x,y)||l<.988){q.globalAlpha=1;q.fillStyle=weakIce(x,y)?'#50859f':'#9ec8d6';q.fillRect(x-1.65,y-1.65,3.36,3.36);continue}
+ if(steep>2.1){let n=heatNoise(x*.09,y*.07),a=clamp((steep-2.1)/2.6);q.globalAlpha=.25+.75*a;q.fillStyle=n<.42?'#5d5f68':n<.62?'#767a84':'#8d929b';q.beginPath();q.arc(x,y,2.3,0,TAU);q.fill();q.globalAlpha=1}
  }
  q.lineCap=q.lineJoin='round';
  q.strokeStyle='#92c2d5';q.lineWidth=4.1;q.beginPath();for(let i=-180;i<309;i+=3)q.lineTo(creek(i),i);q.stroke();
