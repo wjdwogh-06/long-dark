@@ -1,0 +1,3861 @@
+{
+  "groups": {
+    "chr": "캐릭터",
+    "bld": "건물과 차량",
+    "prop": "가구와 길 소품",
+    "itm": "아이템",
+    "nat": "자연물",
+    "ani": "야생동물",
+    "art": "표지와 엔딩",
+    "sky": "하늘과 산맥",
+    "terrain": "지형 텍스처",
+    "fx": "날씨와 이펙트",
+    "materials": "배경 재질",
+    "icons": "아이콘"
+  },
+  "assets": [
+    {
+      "id": "chr_player",
+      "category": "chr",
+      "path": "dist/models/chr/chr_player.glb",
+      "bytes": 1050248,
+      "name": "등산객 전신",
+      "preview": "dist/asset-gallery/previews/chr/chr_player.webp",
+      "triangles": 5156,
+      "dimensions_m": [
+        0.775,
+        1.763,
+        0.541
+      ],
+      "animations": [
+        "idle",
+        "idle_cold",
+        "walk",
+        "run",
+        "walk_heavy",
+        "walk_wind",
+        "stairs_up",
+        "stairs_down",
+        "slip_fall",
+        "get_up",
+        "crouch_search",
+        "chop_axe",
+        "saw_wood",
+        "carry_wood",
+        "kneel_fire",
+        "feed_stove",
+        "warm_hands",
+        "sit_fish",
+        "radio_tune",
+        "sleep_enter",
+        "sleep_loop",
+        "wake",
+        "scout",
+        "craft_bench",
+        "collapse",
+        "signal_wave"
+      ],
+      "markers": [
+        "hand_R_socket",
+        "hand_L_socket"
+      ],
+      "variants": [
+        "pack_frame",
+        "wood_bundle",
+        "vent_open",
+        "spikes"
+      ]
+    },
+    {
+      "id": "fp_arms",
+      "category": "chr",
+      "path": "dist/models/chr/fp_arms.glb",
+      "bytes": 447936,
+      "name": "1인칭 방한 소매와 장갑",
+      "preview": "dist/asset-gallery/previews/chr/fp_arms.webp",
+      "triangles": 1640,
+      "dimensions_m": [
+        0.633,
+        0.244,
+        0.485
+      ],
+      "animations": [
+        "fp_idle",
+        "fp_walk",
+        "fp_run",
+        "fp_shiver",
+        "fp_reach",
+        "fp_chop",
+        "fp_saw",
+        "fp_match",
+        "fp_feed_fire",
+        "fp_warm_hands",
+        "fp_eat",
+        "fp_drink",
+        "fp_fish_jig",
+        "fp_fish_catch",
+        "fp_radio_tune",
+        "fp_map",
+        "fp_compass",
+        "fp_bow_draw",
+        "fp_bow_release"
+      ],
+      "markers": [
+        "hand_R_socket",
+        "hand_L_socket"
+      ],
+      "variants": []
+    },
+    {
+      "id": "bld_cave_echo",
+      "category": "bld",
+      "path": "dist/models/bld/bld_cave_echo.glb",
+      "bytes": 380860,
+      "name": "메아리굴",
+      "preview": "dist/asset-gallery/previews/bld/bld_cave_echo.webp",
+      "triangles": 2584,
+      "dimensions_m": [
+        10.339,
+        6.465,
+        15.754
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "vol_inside_1",
+        "vol_inside_2",
+        "vol_inside_3",
+        "pt_loot"
+      ],
+      "variants": [],
+      "map_ids": [
+        "J"
+      ]
+    },
+    {
+      "id": "bld_cave_fork",
+      "category": "bld",
+      "path": "dist/models/bld/bld_cave_fork.glb",
+      "bytes": 357148,
+      "name": "갈림굴",
+      "preview": "dist/asset-gallery/previews/bld/bld_cave_fork.webp",
+      "triangles": 2376,
+      "dimensions_m": [
+        11.762,
+        5.652,
+        15.628
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "vol_inside_1",
+        "vol_inside_2",
+        "vol_inside_3",
+        "pt_loot"
+      ],
+      "variants": [],
+      "map_ids": [
+        "E"
+      ]
+    },
+    {
+      "id": "bld_cave_ice",
+      "category": "bld",
+      "path": "dist/models/bld/bld_cave_ice.glb",
+      "bytes": 400856,
+      "name": "푸른얼음굴",
+      "preview": "dist/asset-gallery/previews/bld/bld_cave_ice.webp",
+      "triangles": 2856,
+      "dimensions_m": [
+        10.119,
+        5.661,
+        15.792
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "vol_inside_1",
+        "vol_inside_2",
+        "vol_inside_3",
+        "pt_loot"
+      ],
+      "variants": [],
+      "map_ids": [
+        "I"
+      ]
+    },
+    {
+      "id": "bld_cave_wind",
+      "category": "bld",
+      "path": "dist/models/bld/bld_cave_wind.glb",
+      "bytes": 380860,
+      "name": "바람굴",
+      "preview": "dist/asset-gallery/previews/bld/bld_cave_wind.webp",
+      "triangles": 2584,
+      "dimensions_m": [
+        10.247,
+        5.666,
+        15.821
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "vol_inside_1",
+        "vol_inside_2",
+        "vol_inside_3",
+        "pt_loot"
+      ],
+      "variants": [],
+      "map_ids": [
+        "C"
+      ]
+    },
+    {
+      "id": "bld_container",
+      "category": "bld",
+      "path": "dist/models/bld/bld_container.glb",
+      "bytes": 173684,
+      "name": "적재 컨테이너",
+      "preview": "dist/asset-gallery/previews/bld/bld_container.webp",
+      "triangles": 1080,
+      "dimensions_m": [
+        3.395,
+        2.65,
+        6.938
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_seat",
+        "pt_stash"
+      ],
+      "variants": [],
+      "map_ids": [
+        "W"
+      ]
+    },
+    {
+      "id": "bld_dam",
+      "category": "bld",
+      "path": "dist/models/bld/bld_dam.glb",
+      "bytes": 193592,
+      "name": "협곡 댐",
+      "preview": "dist/asset-gallery/previews/bld/bld_dam.webp",
+      "triangles": 1296,
+      "dimensions_m": [
+        121.0,
+        37.485,
+        12.03
+      ],
+      "animations": [],
+      "markers": [
+        "floor_crest",
+        "pt_loot"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "X"
+      ]
+    },
+    {
+      "id": "bld_garage",
+      "category": "bld",
+      "path": "dist/models/bld/bld_garage.glb",
+      "bytes": 201656,
+      "name": "협곡 차고지",
+      "preview": "dist/asset-gallery/previews/bld/bld_garage.webp",
+      "triangles": 1428,
+      "dimensions_m": [
+        10.662,
+        7.391,
+        9.69
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_loot"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "M"
+      ]
+    },
+    {
+      "id": "bld_home",
+      "category": "bld",
+      "path": "dist/models/bld/bld_home.glb",
+      "bytes": 429960,
+      "name": "개울 산장",
+      "preview": "dist/asset-gallery/previews/bld/bld_home.webp",
+      "triangles": 4050,
+      "dimensions_m": [
+        7.442,
+        6.981,
+        6.945
+      ],
+      "animations": [
+        "door_open"
+      ],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_smoke",
+        "pt_stove",
+        "floor_stairs",
+        "pt_bed",
+        "pt_radio",
+        "pt_bench",
+        "pt_stash"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "H"
+      ]
+    },
+    {
+      "id": "bld_icehut",
+      "category": "bld",
+      "path": "dist/models/bld/bld_icehut.glb",
+      "bytes": 315952,
+      "name": "얼음낚시 오두막",
+      "preview": "dist/asset-gallery/previews/bld/bld_icehut.webp",
+      "triangles": 1714,
+      "dimensions_m": [
+        4.51,
+        4.753,
+        5.145
+      ],
+      "animations": [
+        "door_open"
+      ],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_smoke",
+        "pt_stove",
+        "pt_fish"
+      ],
+      "variants": [
+        "paint_slate",
+        "paint_ochre"
+      ],
+      "map_ids": [
+        "F",
+        "G",
+        "K"
+      ],
+      "variant_sets": {
+        "paint": [
+          "paint_oxide",
+          "paint_slate",
+          "paint_ochre"
+        ]
+      }
+    },
+    {
+      "id": "bld_lookout",
+      "category": "bld",
+      "path": "dist/models/bld/bld_lookout.glb",
+      "bytes": 201692,
+      "name": "사냥꾼 망루",
+      "preview": "dist/asset-gallery/previews/bld/bld_lookout.webp",
+      "triangles": 1300,
+      "dimensions_m": [
+        3.45,
+        8.35,
+        12.531
+      ],
+      "animations": [],
+      "markers": [
+        "floor_stairs",
+        "pt_scout",
+        "pt_loot",
+        "floor_deck"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "N",
+        "S"
+      ]
+    },
+    {
+      "id": "bld_mast",
+      "category": "bld",
+      "path": "dist/models/bld/bld_mast.glb",
+      "bytes": 238672,
+      "name": "백봉 송신탑",
+      "preview": "dist/asset-gallery/previews/bld/bld_mast.webp",
+      "triangles": 1964,
+      "dimensions_m": [
+        13.201,
+        112.515,
+        15.197
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot",
+        "pt_light"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "T"
+      ]
+    },
+    {
+      "id": "bld_outpost",
+      "category": "bld",
+      "path": "dist/models/bld/bld_outpost.glb",
+      "bytes": 290308,
+      "name": "산림 초소",
+      "preview": "dist/asset-gallery/previews/bld/bld_outpost.webp",
+      "triangles": 1810,
+      "dimensions_m": [
+        5.31,
+        5.037,
+        5.945
+      ],
+      "animations": [
+        "door_open"
+      ],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_smoke",
+        "pt_stove",
+        "pt_bed"
+      ],
+      "variants": [
+        "paint_slate"
+      ],
+      "map_ids": [
+        "A",
+        "D"
+      ],
+      "variant_sets": {
+        "paint": [
+          "paint_cedar",
+          "paint_slate"
+        ]
+      }
+    },
+    {
+      "id": "bld_plane",
+      "category": "bld",
+      "path": "dist/models/bld/bld_plane.glb",
+      "bytes": 128504,
+      "name": "추락 경비행기",
+      "preview": "dist/asset-gallery/previews/bld/bld_plane.webp",
+      "triangles": 516,
+      "dimensions_m": [
+        15.074,
+        3.606,
+        9.085
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [],
+      "map_ids": [
+        "Y"
+      ]
+    },
+    {
+      "id": "bld_rescue",
+      "category": "bld",
+      "path": "dist/models/bld/bld_rescue.glb",
+      "bytes": 118972,
+      "name": "구조 공터",
+      "preview": "dist/asset-gallery/previews/bld/bld_rescue.webp",
+      "triangles": 420,
+      "dimensions_m": [
+        22.955,
+        3.3,
+        22.415
+      ],
+      "animations": [],
+      "markers": [
+        "pt_smoke"
+      ],
+      "variants": [],
+      "map_ids": [
+        "R"
+      ]
+    },
+    {
+      "id": "bld_ruin_forester",
+      "category": "bld",
+      "path": "dist/models/bld/bld_ruin_forester.glb",
+      "bytes": 178348,
+      "name": "숲지기 집터",
+      "preview": "dist/asset-gallery/previews/bld/bld_ruin_forester.webp",
+      "triangles": 1104,
+      "dimensions_m": [
+        5.196,
+        4.301,
+        5.33
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_loot",
+        "pt_fire"
+      ],
+      "variants": [],
+      "map_ids": [
+        "Q"
+      ]
+    },
+    {
+      "id": "bld_ruin_mill",
+      "category": "bld",
+      "path": "dist/models/bld/bld_ruin_mill.glb",
+      "bytes": 202052,
+      "name": "방앗간 터",
+      "preview": "dist/asset-gallery/previews/bld/bld_ruin_mill.webp",
+      "triangles": 1456,
+      "dimensions_m": [
+        5.431,
+        4.301,
+        5.33
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_loot",
+        "pt_fire"
+      ],
+      "variants": [],
+      "map_ids": [
+        "O"
+      ]
+    },
+    {
+      "id": "bld_ruin_reed",
+      "category": "bld",
+      "path": "dist/models/bld/bld_ruin_reed.glb",
+      "bytes": 201740,
+      "name": "갈대집 터",
+      "preview": "dist/asset-gallery/previews/bld/bld_ruin_reed.webp",
+      "triangles": 1404,
+      "dimensions_m": [
+        5.884,
+        4.301,
+        5.33
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_loot",
+        "pt_fire"
+      ],
+      "variants": [],
+      "map_ids": [
+        "P"
+      ]
+    },
+    {
+      "id": "bld_ship",
+      "category": "bld",
+      "path": "dist/models/bld/bld_ship.glb",
+      "bytes": 129276,
+      "name": "좌초한 수송선",
+      "preview": "dist/asset-gallery/previews/bld/bld_ship.webp",
+      "triangles": 428,
+      "dimensions_m": [
+        30.7,
+        11.745,
+        7.7
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "B"
+      ]
+    },
+    {
+      "id": "bld_yard",
+      "category": "bld",
+      "path": "dist/models/bld/bld_yard.glb",
+      "bytes": 161216,
+      "name": "붉은솔 벌목장",
+      "preview": "dist/asset-gallery/previews/bld/bld_yard.webp",
+      "triangles": 952,
+      "dimensions_m": [
+        13.371,
+        7.391,
+        9.69
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_loot"
+      ],
+      "variants": [
+        "structure_LOD1"
+      ],
+      "map_ids": [
+        "L"
+      ]
+    },
+    {
+      "id": "veh_heli",
+      "category": "bld",
+      "path": "dist/models/bld/veh_heli.glb",
+      "bytes": 143436,
+      "name": "구조 헬기",
+      "preview": "dist/asset-gallery/previews/bld/veh_heli.webp",
+      "triangles": 636,
+      "dimensions_m": [
+        11.4,
+        3.459,
+        11.4
+      ],
+      "animations": [
+        "rotor_spin",
+        "land",
+        "takeoff"
+      ],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": []
+    },
+    {
+      "id": "veh_logtruck",
+      "category": "bld",
+      "path": "dist/models/bld/veh_logtruck.glb",
+      "bytes": 218152,
+      "name": "벌목 트럭",
+      "preview": "dist/asset-gallery/previews/bld/veh_logtruck.webp",
+      "triangles": 1596,
+      "dimensions_m": [
+        2.562,
+        2.48,
+        7.095
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "paint_slate"
+      ],
+      "variant_sets": {
+        "paint": [
+          "paint_cedar",
+          "paint_slate"
+        ]
+      }
+    },
+    {
+      "id": "veh_mailtruck",
+      "category": "bld",
+      "path": "dist/models/bld/veh_mailtruck.glb",
+      "bytes": 208664,
+      "name": "우편 트럭",
+      "preview": "dist/asset-gallery/previews/bld/veh_mailtruck.webp",
+      "triangles": 1580,
+      "dimensions_m": [
+        2.562,
+        2.925,
+        7.16
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_seat",
+        "pt_stash"
+      ],
+      "variants": [],
+      "map_ids": [
+        "U"
+      ]
+    },
+    {
+      "id": "veh_plow",
+      "category": "bld",
+      "path": "dist/models/bld/veh_plow.glb",
+      "bytes": 216100,
+      "name": "제설차",
+      "preview": "dist/asset-gallery/previews/bld/veh_plow.webp",
+      "triangles": 1668,
+      "dimensions_m": [
+        3.161,
+        2.925,
+        8.202
+      ],
+      "animations": [],
+      "markers": [
+        "pt_door",
+        "pt_exit",
+        "vol_inside",
+        "floor_main",
+        "col_left",
+        "col_right",
+        "col_back",
+        "pt_seat",
+        "pt_stash"
+      ],
+      "variants": [],
+      "map_ids": [
+        "V"
+      ]
+    },
+    {
+      "id": "prop_bed_lodge",
+      "category": "prop",
+      "path": "dist/models/prop/prop_bed_lodge.glb",
+      "bytes": 68408,
+      "name": "담요 침대",
+      "preview": "dist/asset-gallery/previews/prop/prop_bed_lodge.webp",
+      "triangles": 412,
+      "dimensions_m": [
+        1.01,
+        0.905,
+        1.98
+      ],
+      "animations": [],
+      "markers": [
+        "pt_bed",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_cache",
+      "category": "prop",
+      "path": "dist/models/prop/prop_cache.glb",
+      "bytes": 76932,
+      "name": "보급 상자",
+      "preview": "dist/asset-gallery/previews/prop/prop_cache.webp",
+      "triangles": 440,
+      "dimensions_m": [
+        1.046,
+        0.65,
+        0.638
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot",
+        "col_body"
+      ],
+      "variants": [
+        "open"
+      ]
+    },
+    {
+      "id": "prop_cairn",
+      "category": "prop",
+      "path": "dist/models/prop/prop_cairn.glb",
+      "bytes": 52108,
+      "name": "돌탑",
+      "preview": "dist/asset-gallery/previews/prop/prop_cairn.webp",
+      "triangles": 160,
+      "dimensions_m": [
+        0.658,
+        0.898,
+        0.531
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_campfire",
+      "category": "prop",
+      "path": "dist/models/prop/prop_campfire.glb",
+      "bytes": 108456,
+      "name": "모닥불",
+      "preview": "dist/asset-gallery/previews/prop/prop_campfire.webp",
+      "triangles": 384,
+      "dimensions_m": [
+        1.086,
+        0.337,
+        1.042
+      ],
+      "animations": [],
+      "markers": [
+        "pt_fire"
+      ],
+      "variants": [
+        "burning",
+        "embers",
+        "ash"
+      ]
+    },
+    {
+      "id": "prop_chair",
+      "category": "prop",
+      "path": "dist/models/prop/prop_chair.glb",
+      "bytes": 71192,
+      "name": "나무 의자",
+      "preview": "dist/asset-gallery/previews/prop/prop_chair.webp",
+      "triangles": 444,
+      "dimensions_m": [
+        0.48,
+        1.005,
+        0.477
+      ],
+      "animations": [],
+      "markers": [
+        "pt_seat",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_closedsign",
+      "category": "prop",
+      "path": "dist/models/prop/prop_closedsign.glb",
+      "bytes": 78552,
+      "name": "도로 폐쇄 표지",
+      "preview": "dist/asset-gallery/previews/prop/prop_closedsign.webp",
+      "triangles": 528,
+      "dimensions_m": [
+        2.05,
+        0.952,
+        0.693
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_cot",
+      "category": "prop",
+      "path": "dist/models/prop/prop_cot.glb",
+      "bytes": 59192,
+      "name": "접이식 침대",
+      "preview": "dist/asset-gallery/previews/prop/prop_cot.webp",
+      "triangles": 312,
+      "dimensions_m": [
+        0.974,
+        0.607,
+        1.98
+      ],
+      "animations": [],
+      "markers": [
+        "pt_bed",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_drum",
+      "category": "prop",
+      "path": "dist/models/prop/prop_drum.glb",
+      "bytes": 52592,
+      "name": "기름 드럼통",
+      "preview": "dist/asset-gallery/previews/prop/prop_drum.webp",
+      "triangles": 288,
+      "dimensions_m": [
+        0.6,
+        0.904,
+        0.585
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_flag",
+      "category": "prop",
+      "path": "dist/models/prop/prop_flag.glb",
+      "bytes": 37388,
+      "name": "표식 깃발",
+      "preview": "dist/asset-gallery/previews/prop/prop_flag.webp",
+      "triangles": 36,
+      "dimensions_m": [
+        0.886,
+        2.35,
+        0.172
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_guardrail",
+      "category": "prop",
+      "path": "dist/models/prop/prop_guardrail.glb",
+      "bytes": 48728,
+      "name": "가드레일",
+      "preview": "dist/asset-gallery/previews/prop/prop_guardrail.webp",
+      "triangles": 176,
+      "dimensions_m": [
+        4.0,
+        0.835,
+        0.248
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_icehole",
+      "category": "prop",
+      "path": "dist/models/prop/prop_icehole.glb",
+      "bytes": 60856,
+      "name": "낚시 구멍",
+      "preview": "dist/asset-gallery/previews/prop/prop_icehole.webp",
+      "triangles": 316,
+      "dimensions_m": [
+        1.307,
+        0.447,
+        0.735
+      ],
+      "animations": [],
+      "markers": [
+        "pt_fish"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_lantern",
+      "category": "prop",
+      "path": "dist/models/prop/prop_lantern.glb",
+      "bytes": 68032,
+      "name": "등유 랜턴",
+      "preview": "dist/asset-gallery/previews/prop/prop_lantern.webp",
+      "triangles": 508,
+      "dimensions_m": [
+        0.274,
+        0.557,
+        0.274
+      ],
+      "animations": [],
+      "markers": [
+        "pt_light"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_logstack",
+      "category": "prop",
+      "path": "dist/models/prop/prop_logstack.glb",
+      "bytes": 85076,
+      "name": "통나무 더미",
+      "preview": "dist/asset-gallery/previews/prop/prop_logstack.webp",
+      "triangles": 756,
+      "dimensions_m": [
+        4.42,
+        1.501,
+        2.164
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_mattress",
+      "category": "prop",
+      "path": "dist/models/prop/prop_mattress.glb",
+      "bytes": 53424,
+      "name": "차량 침낭",
+      "preview": "dist/asset-gallery/previews/prop/prop_mattress.webp",
+      "triangles": 232,
+      "dimensions_m": [
+        0.974,
+        0.37,
+        1.98
+      ],
+      "animations": [],
+      "markers": [
+        "pt_seat"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_pole",
+      "category": "prop",
+      "path": "dist/models/prop/prop_pole.glb",
+      "bytes": 47120,
+      "name": "전신주",
+      "preview": "dist/asset-gallery/previews/prop/prop_pole.webp",
+      "triangles": 184,
+      "dimensions_m": [
+        2.59,
+        7.0,
+        0.34
+      ],
+      "animations": [],
+      "markers": [
+        "pt_wire_L",
+        "pt_wire_R"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_radio",
+      "category": "prop",
+      "path": "dist/models/prop/prop_radio.glb",
+      "bytes": 97812,
+      "name": "산장 무전기",
+      "preview": "dist/asset-gallery/previews/prop/prop_radio.webp",
+      "triangles": 612,
+      "dimensions_m": [
+        1.3,
+        1.289,
+        0.755
+      ],
+      "animations": [],
+      "markers": [
+        "pt_radio",
+        "col_body"
+      ],
+      "variants": [
+        "battery",
+        "antenna",
+        "on"
+      ]
+    },
+    {
+      "id": "prop_scope",
+      "category": "prop",
+      "path": "dist/models/prop/prop_scope.glb",
+      "bytes": 42420,
+      "name": "고정 망원경",
+      "preview": "dist/asset-gallery/previews/prop/prop_scope.webp",
+      "triangles": 128,
+      "dimensions_m": [
+        0.54,
+        1.583,
+        0.774
+      ],
+      "animations": [],
+      "markers": [
+        "pt_scout"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_shelf",
+      "category": "prop",
+      "path": "dist/models/prop/prop_shelf.glb",
+      "bytes": 86284,
+      "name": "보급품 선반",
+      "preview": "dist/asset-gallery/previews/prop/prop_shelf.webp",
+      "triangles": 652,
+      "dimensions_m": [
+        1.162,
+        1.559,
+        0.37
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_signalpot",
+      "category": "prop",
+      "path": "dist/models/prop/prop_signalpot.glb",
+      "bytes": 52528,
+      "name": "신호 연기통",
+      "preview": "dist/asset-gallery/previews/prop/prop_signalpot.webp",
+      "triangles": 288,
+      "dimensions_m": [
+        0.373,
+        0.494,
+        0.363
+      ],
+      "animations": [],
+      "markers": [
+        "pt_smoke"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_signpost",
+      "category": "prop",
+      "path": "dist/models/prop/prop_signpost.glb",
+      "bytes": 45044,
+      "name": "갈림길 표지판",
+      "preview": "dist/asset-gallery/previews/prop/prop_signpost.webp",
+      "triangles": 132,
+      "dimensions_m": [
+        1.18,
+        1.76,
+        0.13
+      ],
+      "animations": [],
+      "markers": [
+        "pt_label"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_stake",
+      "category": "prop",
+      "path": "dist/models/prop/prop_stake.glb",
+      "bytes": 36704,
+      "name": "빙판 말뚝",
+      "preview": "dist/asset-gallery/previews/prop/prop_stake.webp",
+      "triangles": 40,
+      "dimensions_m": [
+        0.072,
+        1.39,
+        0.062
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_stash",
+      "category": "prop",
+      "path": "dist/models/prop/prop_stash.glb",
+      "bytes": 76936,
+      "name": "나무 수납함",
+      "preview": "dist/asset-gallery/previews/prop/prop_stash.webp",
+      "triangles": 440,
+      "dimensions_m": [
+        1.046,
+        0.65,
+        0.638
+      ],
+      "animations": [],
+      "markers": [
+        "pt_stash",
+        "col_body"
+      ],
+      "variants": [
+        "open"
+      ]
+    },
+    {
+      "id": "prop_stove_iron",
+      "category": "prop",
+      "path": "dist/models/prop/prop_stove_iron.glb",
+      "bytes": 70280,
+      "name": "주철 난로",
+      "preview": "dist/asset-gallery/previews/prop/prop_stove_iron.webp",
+      "triangles": 388,
+      "dimensions_m": [
+        0.594,
+        2.72,
+        0.644
+      ],
+      "animations": [],
+      "markers": [
+        "pt_stove",
+        "pt_fire",
+        "pt_smoke",
+        "col_body"
+      ],
+      "variants": [
+        "door_open"
+      ]
+    },
+    {
+      "id": "prop_stove_lodge",
+      "category": "prop",
+      "path": "dist/models/prop/prop_stove_lodge.glb",
+      "bytes": 70296,
+      "name": "장작 난로",
+      "preview": "dist/asset-gallery/previews/prop/prop_stove_lodge.webp",
+      "triangles": 388,
+      "dimensions_m": [
+        0.94,
+        2.72,
+        0.799
+      ],
+      "animations": [],
+      "markers": [
+        "pt_stove",
+        "pt_fire",
+        "pt_smoke",
+        "col_body"
+      ],
+      "variants": [
+        "door_open"
+      ]
+    },
+    {
+      "id": "prop_table",
+      "category": "prop",
+      "path": "dist/models/prop/prop_table.glb",
+      "bytes": 56308,
+      "name": "나무 탁자",
+      "preview": "dist/asset-gallery/previews/prop/prop_table.webp",
+      "triangles": 268,
+      "dimensions_m": [
+        1.3,
+        0.817,
+        0.755
+      ],
+      "animations": [],
+      "markers": [
+        "pt_interact",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "prop_woodbox",
+      "category": "prop",
+      "path": "dist/models/prop/prop_woodbox.glb",
+      "bytes": 122888,
+      "name": "장작 상자",
+      "preview": "dist/asset-gallery/previews/prop/prop_woodbox.webp",
+      "triangles": 976,
+      "dimensions_m": [
+        0.71,
+        0.564,
+        0.55
+      ],
+      "animations": [],
+      "markers": [
+        "pt_stash",
+        "col_body"
+      ],
+      "variants": [
+        "half"
+      ]
+    },
+    {
+      "id": "prop_woodpile",
+      "category": "prop",
+      "path": "dist/models/prop/prop_woodpile.glb",
+      "bytes": 89552,
+      "name": "땔감 더미",
+      "preview": "dist/asset-gallery/previews/prop/prop_woodpile.webp",
+      "triangles": 756,
+      "dimensions_m": [
+        0.935,
+        0.75,
+        1.082
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "taken"
+      ]
+    },
+    {
+      "id": "prop_workbench",
+      "category": "prop",
+      "path": "dist/models/prop/prop_workbench.glb",
+      "bytes": 103068,
+      "name": "작업대",
+      "preview": "dist/asset-gallery/previews/prop/prop_workbench.webp",
+      "triangles": 860,
+      "dimensions_m": [
+        1.94,
+        1.885,
+        0.9
+      ],
+      "animations": [],
+      "markers": [
+        "pt_bench",
+        "col_body"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_antenna",
+      "category": "itm",
+      "path": "dist/models/itm/itm_antenna.glb",
+      "bytes": 99756,
+      "name": "예비 안테나",
+      "preview": "dist/asset-gallery/previews/itm/itm_antenna.webp",
+      "triangles": 896,
+      "dimensions_m": [
+        0.199,
+        0.682,
+        0.199
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_arrow",
+      "category": "itm",
+      "path": "dist/models/itm/itm_arrow.glb",
+      "bytes": 49432,
+      "name": "화살",
+      "preview": "dist/asset-gallery/previews/itm/itm_arrow.webp",
+      "triangles": 40,
+      "dimensions_m": [
+        0.046,
+        0.731,
+        0.032
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": [
+        "bundle"
+      ]
+    },
+    {
+      "id": "itm_axe",
+      "category": "itm",
+      "path": "dist/models/itm/itm_axe.glb",
+      "bytes": 42788,
+      "name": "벌목 도끼",
+      "preview": "dist/asset-gallery/previews/itm/itm_axe.webp",
+      "triangles": 128,
+      "dimensions_m": [
+        0.282,
+        0.697,
+        0.072
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_battery",
+      "category": "itm",
+      "path": "dist/models/itm/itm_battery.glb",
+      "bytes": 53080,
+      "name": "무전기 배터리",
+      "preview": "dist/asset-gallery/previews/itm/itm_battery.webp",
+      "triangles": 248,
+      "dimensions_m": [
+        0.334,
+        0.342,
+        0.202
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_binoculars",
+      "category": "itm",
+      "path": "dist/models/itm/itm_binoculars.glb",
+      "bytes": 58488,
+      "name": "쌍안경",
+      "preview": "dist/asset-gallery/previews/itm/itm_binoculars.webp",
+      "triangles": 356,
+      "dimensions_m": [
+        0.227,
+        0.084,
+        0.289
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_bottle",
+      "category": "itm",
+      "path": "dist/models/itm/itm_bottle.glb",
+      "bytes": 56808,
+      "name": "금속 수통",
+      "preview": "dist/asset-gallery/previews/itm/itm_bottle.webp",
+      "triangles": 292,
+      "dimensions_m": [
+        0.17,
+        0.311,
+        0.093
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_bow",
+      "category": "itm",
+      "path": "dist/models/itm/itm_bow.glb",
+      "bytes": 48096,
+      "name": "사냥꾼 활",
+      "preview": "dist/asset-gallery/previews/itm/itm_bow.webp",
+      "triangles": 208,
+      "dimensions_m": [
+        0.268,
+        1.433,
+        0.058
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_compass",
+      "category": "itm",
+      "path": "dist/models/itm/itm_compass.glb",
+      "bytes": 51160,
+      "name": "황동 나침반",
+      "preview": "dist/asset-gallery/previews/itm/itm_compass.webp",
+      "triangles": 234,
+      "dimensions_m": [
+        0.126,
+        0.04,
+        0.126
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_fishrod",
+      "category": "itm",
+      "path": "dist/models/itm/itm_fishrod.glb",
+      "bytes": 44288,
+      "name": "얼음낚싯대",
+      "preview": "dist/asset-gallery/previews/itm/itm_fishrod.webp",
+      "triangles": 148,
+      "dimensions_m": [
+        0.726,
+        0.145,
+        0.052
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_flare",
+      "category": "itm",
+      "path": "dist/models/itm/itm_flare.glb",
+      "bytes": 37736,
+      "name": "구조 조명탄",
+      "preview": "dist/asset-gallery/previews/itm/itm_flare.webp",
+      "triangles": 56,
+      "dimensions_m": [
+        0.046,
+        0.24,
+        0.046
+      ],
+      "animations": [],
+      "markers": [
+        "pt_fire",
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_fuel",
+      "category": "itm",
+      "path": "dist/models/itm/itm_fuel.glb",
+      "bytes": 53112,
+      "name": "연료통",
+      "preview": "dist/asset-gallery/previews/itm/itm_fuel.webp",
+      "triangles": 256,
+      "dimensions_m": [
+        0.282,
+        0.441,
+        0.163
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_herb",
+      "category": "itm",
+      "path": "dist/models/itm/itm_herb.glb",
+      "bytes": 79396,
+      "name": "약초 다발",
+      "preview": "dist/asset-gallery/previews/itm/itm_herb.webp",
+      "triangles": 528,
+      "dimensions_m": [
+        0.141,
+        0.22,
+        0.258
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_hide",
+      "category": "itm",
+      "path": "dist/models/itm/itm_hide.glb",
+      "bytes": 41404,
+      "name": "펼친 가죽",
+      "preview": "dist/asset-gallery/previews/itm/itm_hide.webp",
+      "triangles": 66,
+      "dimensions_m": [
+        0.448,
+        0.1,
+        0.479
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_liner",
+      "category": "itm",
+      "path": "dist/models/itm/itm_liner.glb",
+      "bytes": 63396,
+      "name": "가죽 내피",
+      "preview": "dist/asset-gallery/previews/itm/itm_liner.webp",
+      "triangles": 346,
+      "dimensions_m": [
+        0.519,
+        0.127,
+        0.496
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_map",
+      "category": "itm",
+      "path": "dist/models/itm/itm_map.glb",
+      "bytes": 59996,
+      "name": "접힌 지도",
+      "preview": "dist/asset-gallery/previews/itm/itm_map.webp",
+      "triangles": 320,
+      "dimensions_m": [
+        0.394,
+        0.035,
+        0.275
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_matches",
+      "category": "itm",
+      "path": "dist/models/itm/itm_matches.glb",
+      "bytes": 44788,
+      "name": "성냥갑",
+      "preview": "dist/asset-gallery/previews/itm/itm_matches.webp",
+      "triangles": 128,
+      "dimensions_m": [
+        0.112,
+        0.038,
+        0.067
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_meat_cooked",
+      "category": "itm",
+      "path": "dist/models/itm/itm_meat_cooked.glb",
+      "bytes": 44296,
+      "name": "구운 고기",
+      "preview": "dist/asset-gallery/previews/itm/itm_meat_cooked.webp",
+      "triangles": 114,
+      "dimensions_m": [
+        0.222,
+        0.091,
+        0.13
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_meat_raw",
+      "category": "itm",
+      "path": "dist/models/itm/itm_meat_raw.glb",
+      "bytes": 44288,
+      "name": "생고기",
+      "preview": "dist/asset-gallery/previews/itm/itm_meat_raw.webp",
+      "triangles": 114,
+      "dimensions_m": [
+        0.206,
+        0.091,
+        0.145
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_rack",
+      "category": "itm",
+      "path": "dist/models/itm/itm_rack.glb",
+      "bytes": 59232,
+      "name": "배낭 프레임",
+      "preview": "dist/asset-gallery/previews/itm/itm_rack.webp",
+      "triangles": 336,
+      "dimensions_m": [
+        0.378,
+        0.686,
+        0.139
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_ration",
+      "category": "itm",
+      "path": "dist/models/itm/itm_ration.glb",
+      "bytes": 48748,
+      "name": "비상식량",
+      "preview": "dist/asset-gallery/previews/itm/itm_ration.webp",
+      "triangles": 176,
+      "dimensions_m": [
+        0.138,
+        0.19,
+        0.049
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_saw",
+      "category": "itm",
+      "path": "dist/models/itm/itm_saw.glb",
+      "bytes": 47516,
+      "name": "접이식 활톱",
+      "preview": "dist/asset-gallery/previews/itm/itm_saw.webp",
+      "triangles": 165,
+      "dimensions_m": [
+        0.587,
+        0.253,
+        0.059
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_scrap",
+      "category": "itm",
+      "path": "dist/models/itm/itm_scrap.glb",
+      "bytes": 56200,
+      "name": "고철",
+      "preview": "dist/asset-gallery/previews/itm/itm_scrap.webp",
+      "triangles": 264,
+      "dimensions_m": [
+        0.411,
+        0.112,
+        0.257
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_skin",
+      "category": "itm",
+      "path": "dist/models/itm/itm_skin.glb",
+      "bytes": 73904,
+      "name": "말아 묶은 모피",
+      "preview": "dist/asset-gallery/previews/itm/itm_skin.webp",
+      "triangles": 548,
+      "dimensions_m": [
+        0.38,
+        0.238,
+        0.241
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_spikes",
+      "category": "itm",
+      "path": "dist/models/itm/itm_spikes.glb",
+      "bytes": 69552,
+      "name": "아이젠",
+      "preview": "dist/asset-gallery/previews/itm/itm_spikes.webp",
+      "triangles": 472,
+      "dimensions_m": [
+        0.259,
+        0.135,
+        0.24
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_trout_cooked",
+      "category": "itm",
+      "path": "dist/models/itm/itm_trout_cooked.glb",
+      "bytes": 67360,
+      "name": "구운 송어",
+      "preview": "dist/asset-gallery/previews/itm/itm_trout_cooked.webp",
+      "triangles": 363,
+      "dimensions_m": [
+        0.444,
+        0.151,
+        0.07
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_trout_raw",
+      "category": "itm",
+      "path": "dist/models/itm/itm_trout_raw.glb",
+      "bytes": 67352,
+      "name": "생송어",
+      "preview": "dist/asset-gallery/previews/itm/itm_trout_raw.webp",
+      "triangles": 363,
+      "dimensions_m": [
+        0.444,
+        0.151,
+        0.07
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": []
+    },
+    {
+      "id": "itm_wood",
+      "category": "itm",
+      "path": "dist/models/itm/itm_wood.glb",
+      "bytes": 69048,
+      "name": "쪼갠 장작",
+      "preview": "dist/asset-gallery/previews/itm/itm_wood.webp",
+      "triangles": 84,
+      "dimensions_m": [
+        0.536,
+        0.166,
+        0.166
+      ],
+      "animations": [],
+      "markers": [
+        "grip"
+      ],
+      "variants": [
+        "bundle"
+      ]
+    },
+    {
+      "id": "nat_bush_a",
+      "category": "nat",
+      "path": "dist/models/nat/nat_bush_a.glb",
+      "bytes": 120888,
+      "name": "눈 덮인 덤불",
+      "preview": "dist/asset-gallery/previews/nat/nat_bush_a.webp",
+      "triangles": 896,
+      "dimensions_m": [
+        1.335,
+        0.89,
+        1.26
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_bush_b",
+      "category": "nat",
+      "path": "dist/models/nat/nat_bush_b.glb",
+      "bytes": 120880,
+      "name": "큰 덤불",
+      "preview": "dist/asset-gallery/previews/nat/nat_bush_b.webp",
+      "triangles": 896,
+      "dimensions_m": [
+        1.174,
+        1.228,
+        0.971
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_cliff_a",
+      "category": "nat",
+      "path": "dist/models/nat/nat_cliff_a.glb",
+      "bytes": 89520,
+      "name": "협곡 절벽",
+      "preview": "dist/asset-gallery/previews/nat/nat_cliff_a.webp",
+      "triangles": 480,
+      "dimensions_m": [
+        11.07,
+        10.51,
+        11.364
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_cliff_b",
+      "category": "nat",
+      "path": "dist/models/nat/nat_cliff_b.glb",
+      "bytes": 89520,
+      "name": "설산 절벽",
+      "preview": "dist/asset-gallery/previews/nat/nat_cliff_b.webp",
+      "triangles": 480,
+      "dimensions_m": [
+        15.897,
+        16.243,
+        14.346
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_dead_a",
+      "category": "nat",
+      "path": "dist/models/nat/nat_dead_a.glb",
+      "bytes": 79940,
+      "name": "고사목",
+      "preview": "dist/asset-gallery/previews/nat/nat_dead_a.webp",
+      "triangles": 500,
+      "dimensions_m": [
+        3.257,
+        8.01,
+        3.409
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_dead_b",
+      "category": "nat",
+      "path": "dist/models/nat/nat_dead_b.glb",
+      "bytes": 79948,
+      "name": "꺾인 고사목",
+      "preview": "dist/asset-gallery/previews/nat/nat_dead_b.webp",
+      "triangles": 500,
+      "dimensions_m": [
+        4.735,
+        11.014,
+        4.623
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_drift",
+      "category": "nat",
+      "path": "dist/models/nat/nat_drift.glb",
+      "bytes": 62096,
+      "name": "바람 눈더미",
+      "preview": "dist/asset-gallery/previews/nat/nat_drift.webp",
+      "triangles": 240,
+      "dimensions_m": [
+        3.295,
+        0.5,
+        2.515
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_iceridge",
+      "category": "nat",
+      "path": "dist/models/nat/nat_iceridge.glb",
+      "bytes": 89536,
+      "name": "빙판 얼음 능선",
+      "preview": "dist/asset-gallery/previews/nat/nat_iceridge.webp",
+      "triangles": 480,
+      "dimensions_m": [
+        3.434,
+        1.875,
+        3.55
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_log",
+      "category": "nat",
+      "path": "dist/models/nat/nat_log.glb",
+      "bytes": 47124,
+      "name": "쓰러진 통나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_log.webp",
+      "triangles": 196,
+      "dimensions_m": [
+        3.706,
+        0.44,
+        0.44
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_pine_a",
+      "category": "nat",
+      "path": "dist/models/nat/nat_pine_a.glb",
+      "bytes": 136272,
+      "name": "산소나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_pine_a.webp",
+      "triangles": 792,
+      "dimensions_m": [
+        3.697,
+        9.011,
+        3.088
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_pine_b",
+      "category": "nat",
+      "path": "dist/models/nat/nat_pine_b.glb",
+      "bytes": 137636,
+      "name": "큰 소나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_pine_b.webp",
+      "triangles": 804,
+      "dimensions_m": [
+        5.409,
+        15.018,
+        5.653
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_reeds",
+      "category": "nat",
+      "path": "dist/models/nat/nat_reeds.glb",
+      "bytes": 111260,
+      "name": "호숫가 갈대",
+      "preview": "dist/asset-gallery/previews/nat/nat_reeds.webp",
+      "triangles": 900,
+      "dimensions_m": [
+        1.13,
+        0.903,
+        1.082
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_rock_l",
+      "category": "nat",
+      "path": "dist/models/nat/nat_rock_l.glb",
+      "bytes": 62152,
+      "name": "거석",
+      "preview": "dist/asset-gallery/previews/nat/nat_rock_l.webp",
+      "triangles": 240,
+      "dimensions_m": [
+        4.273,
+        2.468,
+        4.749
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_rock_m",
+      "category": "nat",
+      "path": "dist/models/nat/nat_rock_m.glb",
+      "bytes": 62156,
+      "name": "바위",
+      "preview": "dist/asset-gallery/previews/nat/nat_rock_m.webp",
+      "triangles": 240,
+      "dimensions_m": [
+        1.83,
+        0.987,
+        1.853
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_rock_s",
+      "category": "nat",
+      "path": "dist/models/nat/nat_rock_s.glb",
+      "bytes": 62168,
+      "name": "잔바위",
+      "preview": "dist/asset-gallery/previews/nat/nat_rock_s.webp",
+      "triangles": 240,
+      "dimensions_m": [
+        0.446,
+        0.247,
+        0.435
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "nat_spruce_a",
+      "category": "nat",
+      "path": "dist/models/nat/nat_spruce_a.glb",
+      "bytes": 137668,
+      "name": "어린 가문비나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_spruce_a.webp",
+      "triangles": 804,
+      "dimensions_m": [
+        2.083,
+        5.186,
+        2.01
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_spruce_b",
+      "category": "nat",
+      "path": "dist/models/nat/nat_spruce_b.glb",
+      "bytes": 138572,
+      "name": "가문비나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_spruce_b.webp",
+      "triangles": 812,
+      "dimensions_m": [
+        4.614,
+        10.43,
+        5.013
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_spruce_c",
+      "category": "nat",
+      "path": "dist/models/nat/nat_spruce_c.glb",
+      "bytes": 139024,
+      "name": "노령 가문비나무",
+      "preview": "dist/asset-gallery/previews/nat/nat_spruce_c.webp",
+      "triangles": 816,
+      "dimensions_m": [
+        7.76,
+        18.731,
+        8.756
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": [
+        "tree_LOD1"
+      ]
+    },
+    {
+      "id": "nat_stump",
+      "category": "nat",
+      "path": "dist/models/nat/nat_stump.glb",
+      "bytes": 61448,
+      "name": "그루터기",
+      "preview": "dist/asset-gallery/previews/nat/nat_stump.webp",
+      "triangles": 388,
+      "dimensions_m": [
+        0.758,
+        0.586,
+        0.776
+      ],
+      "animations": [],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_caribou",
+      "category": "ani",
+      "path": "dist/models/ani/ani_caribou.glb",
+      "bytes": 322696,
+      "name": "순록",
+      "preview": "dist/asset-gallery/previews/ani/ani_caribou.webp",
+      "triangles": 2234,
+      "dimensions_m": [
+        1.111,
+        2.191,
+        1.872
+      ],
+      "animations": [
+        "graze",
+        "walk",
+        "run",
+        "alert",
+        "death"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_fox",
+      "category": "ani",
+      "path": "dist/models/ani/ani_fox.glb",
+      "bytes": 293500,
+      "name": "붉은여우",
+      "preview": "dist/asset-gallery/previews/ani/ani_fox.webp",
+      "triangles": 2032,
+      "dimensions_m": [
+        0.222,
+        0.52,
+        1.093
+      ],
+      "animations": [
+        "idle",
+        "trot",
+        "run",
+        "pounce"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_grizzly",
+      "category": "ani",
+      "path": "dist/models/ani/ani_grizzly.glb",
+      "bytes": 330692,
+      "name": "회색곰",
+      "preview": "dist/asset-gallery/previews/ani/ani_grizzly.webp",
+      "triangles": 1842,
+      "dimensions_m": [
+        0.737,
+        1.276,
+        1.928
+      ],
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "rear_up",
+        "roar",
+        "swipe",
+        "death",
+        "eat"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_hare",
+      "category": "ani",
+      "path": "dist/models/ani/ani_hare.glb",
+      "bytes": 297496,
+      "name": "눈신토끼",
+      "preview": "dist/asset-gallery/previews/ani/ani_hare.webp",
+      "triangles": 1902,
+      "dimensions_m": [
+        0.162,
+        0.413,
+        0.429
+      ],
+      "animations": [
+        "idle",
+        "hop",
+        "run",
+        "freeze",
+        "death"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_moose",
+      "category": "ani",
+      "path": "dist/models/ani/ani_moose.glb",
+      "bytes": 347480,
+      "name": "말코손바닥사슴",
+      "preview": "dist/asset-gallery/previews/ani/ani_moose.webp",
+      "triangles": 2330,
+      "dimensions_m": [
+        1.553,
+        3.47,
+        2.523
+      ],
+      "animations": [
+        "graze",
+        "walk",
+        "trot",
+        "alert",
+        "charge",
+        "death"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_ptarmigan",
+      "category": "ani",
+      "path": "dist/models/ani/ani_ptarmigan.glb",
+      "bytes": 211084,
+      "name": "버들뇌조",
+      "preview": "dist/asset-gallery/previews/ani/ani_ptarmigan.webp",
+      "triangles": 1242,
+      "dimensions_m": [
+        0.217,
+        0.302,
+        0.42
+      ],
+      "animations": [
+        "idle",
+        "walk",
+        "takeoff",
+        "fly"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_raven",
+      "category": "ani",
+      "path": "dist/models/ani/ani_raven.glb",
+      "bytes": 221140,
+      "name": "큰까마귀",
+      "preview": "dist/asset-gallery/previews/ani/ani_raven.webp",
+      "triangles": 1242,
+      "dimensions_m": [
+        0.204,
+        0.377,
+        0.514
+      ],
+      "animations": [
+        "fly_circle",
+        "glide",
+        "takeoff",
+        "land",
+        "peck"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "ani_wolf",
+      "category": "ani",
+      "path": "dist/models/ani/ani_wolf.glb",
+      "bytes": 416924,
+      "name": "회색늑대",
+      "preview": "dist/asset-gallery/previews/ani/ani_wolf.webp",
+      "triangles": 2032,
+      "dimensions_m": [
+        0.323,
+        1.039,
+        1.732
+      ],
+      "animations": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "stalk",
+        "howl",
+        "growl",
+        "lunge",
+        "bite_struggle",
+        "flee",
+        "hit",
+        "death",
+        "eat"
+      ],
+      "markers": [],
+      "variants": []
+    },
+    {
+      "id": "carc_caribou",
+      "category": "ani",
+      "path": "dist/models/ani/carc_caribou.glb",
+      "bytes": 234552,
+      "name": "순록 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_caribou.webp",
+      "triangles": 2234,
+      "dimensions_m": [
+        2.286,
+        1.145,
+        1.872
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_fox",
+      "category": "ani",
+      "path": "dist/models/ani/carc_fox.glb",
+      "bytes": 218444,
+      "name": "붉은여우 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_fox.webp",
+      "triangles": 2032,
+      "dimensions_m": [
+        0.535,
+        0.258,
+        1.093
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_grizzly",
+      "category": "ani",
+      "path": "dist/models/ani/carc_grizzly.glb",
+      "bytes": 204488,
+      "name": "회색곰 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_grizzly.webp",
+      "triangles": 1842,
+      "dimensions_m": [
+        1.326,
+        0.824,
+        1.928
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_hare",
+      "category": "ani",
+      "path": "dist/models/ani/carc_hare.glb",
+      "bytes": 209980,
+      "name": "눈신토끼 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_hare.webp",
+      "triangles": 1902,
+      "dimensions_m": [
+        0.421,
+        0.19,
+        0.429
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_moose",
+      "category": "ani",
+      "path": "dist/models/ani/carc_moose.glb",
+      "bytes": 243280,
+      "name": "말코손바닥사슴 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_moose.webp",
+      "triangles": 2330,
+      "dimensions_m": [
+        3.593,
+        1.666,
+        2.523
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_ptarmigan",
+      "category": "ani",
+      "path": "dist/models/ani/carc_ptarmigan.glb",
+      "bytes": 153668,
+      "name": "버들뇌조 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_ptarmigan.webp",
+      "triangles": 1242,
+      "dimensions_m": [
+        0.309,
+        0.227,
+        0.42
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_raven",
+      "category": "ani",
+      "path": "dist/models/ani/carc_raven.glb",
+      "bytes": 153676,
+      "name": "큰까마귀 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_raven.webp",
+      "triangles": 1242,
+      "dimensions_m": [
+        0.383,
+        0.228,
+        0.514
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "carc_wolf",
+      "category": "ani",
+      "path": "dist/models/ani/carc_wolf.glb",
+      "bytes": 218452,
+      "name": "회색늑대 사체",
+      "preview": "dist/asset-gallery/previews/ani/carc_wolf.webp",
+      "triangles": 2032,
+      "dimensions_m": [
+        1.056,
+        0.411,
+        1.732
+      ],
+      "animations": [],
+      "markers": [
+        "pt_loot"
+      ],
+      "variants": [
+        "butchered"
+      ]
+    },
+    {
+      "id": "cover",
+      "category": "art",
+      "path": "dist/img/whiteout/art/cover.webp",
+      "bytes": 342160,
+      "preview": "dist/img/whiteout/art/cover.webp",
+      "name": "가로 표지",
+      "pixels": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "cover_portrait",
+      "category": "art",
+      "path": "dist/img/whiteout/art/cover_portrait.webp",
+      "bytes": 407728,
+      "preview": "dist/img/whiteout/art/cover_portrait.webp",
+      "name": "세로 표지",
+      "pixels": [
+        1440,
+        2560
+      ]
+    },
+    {
+      "id": "end_cold",
+      "category": "art",
+      "path": "dist/img/whiteout/art/end_cold.webp",
+      "bytes": 441806,
+      "preview": "dist/img/whiteout/art/end_cold.webp",
+      "name": "저체온 엔딩",
+      "pixels": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "end_exhaust",
+      "category": "art",
+      "path": "dist/img/whiteout/art/end_exhaust.webp",
+      "bytes": 383648,
+      "preview": "dist/img/whiteout/art/end_exhaust.webp",
+      "name": "탈진 엔딩",
+      "pixels": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "end_timeout",
+      "category": "art",
+      "path": "dist/img/whiteout/art/end_timeout.webp",
+      "bytes": 358626,
+      "preview": "dist/img/whiteout/art/end_timeout.webp",
+      "name": "구조 시간 초과",
+      "pixels": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "icon_app",
+      "category": "art",
+      "path": "dist/img/whiteout/art/icon_app.png",
+      "bytes": 3540,
+      "preview": "dist/img/whiteout/art/icon_app.png",
+      "name": "앱 아이콘 512",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "icon_app_192",
+      "category": "art",
+      "path": "dist/img/whiteout/art/icon_app_192.png",
+      "bytes": 7545,
+      "preview": "dist/img/whiteout/art/icon_app_192.png",
+      "name": "앱 아이콘 192",
+      "pixels": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "icon_app_32",
+      "category": "art",
+      "path": "dist/img/whiteout/art/icon_app_32.png",
+      "bytes": 1108,
+      "preview": "dist/img/whiteout/art/icon_app_32.png",
+      "name": "앱 아이콘 32",
+      "pixels": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "loading",
+      "category": "art",
+      "path": "dist/img/whiteout/art/loading.webp",
+      "bytes": 395950,
+      "preview": "dist/img/whiteout/art/loading.webp",
+      "name": "로딩 화면",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "logo",
+      "category": "art",
+      "path": "dist/img/whiteout/art/logo.png",
+      "bytes": 520058,
+      "preview": "dist/img/whiteout/art/logo.png",
+      "name": "WHITEOUT 로고",
+      "pixels": [
+        1200,
+        308
+      ]
+    },
+    {
+      "id": "map_paper",
+      "category": "art",
+      "path": "dist/img/whiteout/art/map_paper.webp",
+      "bytes": 30890,
+      "preview": "dist/img/whiteout/art/map_paper.webp",
+      "name": "접힌 지도 종이",
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "id": "rescue",
+      "category": "art",
+      "path": "dist/img/whiteout/art/rescue.webp",
+      "bytes": 527144,
+      "preview": "dist/img/whiteout/art/rescue.webp",
+      "name": "구조 성공",
+      "pixels": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "bg_range_n",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/bg_range_n.png",
+      "bytes": 21250,
+      "preview": "dist/img/whiteout/sky/bg_range_n.png",
+      "name": "북쪽 산맥",
+      "pixels": [
+        2048,
+        512
+      ]
+    },
+    {
+      "id": "bg_range_s",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/bg_range_s.png",
+      "bytes": 16184,
+      "preview": "dist/img/whiteout/sky/bg_range_s.png",
+      "name": "남쪽 구릉",
+      "pixels": [
+        2048,
+        512
+      ]
+    },
+    {
+      "id": "sky_aurora",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_aurora.png",
+      "bytes": 246734,
+      "preview": "dist/img/whiteout/sky/sky_aurora.png",
+      "name": "오로라",
+      "pixels": [
+        2048,
+        512
+      ]
+    },
+    {
+      "id": "sky_day",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_day.jpg",
+      "bytes": 56937,
+      "preview": "dist/img/whiteout/sky/sky_day.jpg",
+      "name": "맑은 낮",
+      "pixels": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "id": "sky_golden",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_golden.jpg",
+      "bytes": 65202,
+      "preview": "dist/img/whiteout/sky/sky_golden.jpg",
+      "name": "해 질 녘",
+      "pixels": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "id": "sky_night",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_night.jpg",
+      "bytes": 72868,
+      "preview": "dist/img/whiteout/sky/sky_night.jpg",
+      "name": "별과 달",
+      "pixels": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "id": "sky_overcast",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_overcast.jpg",
+      "bytes": 63145,
+      "preview": "dist/img/whiteout/sky/sky_overcast.jpg",
+      "name": "흐린 낮",
+      "pixels": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "id": "sky_storm",
+      "category": "sky",
+      "path": "dist/img/whiteout/sky/sky_storm.jpg",
+      "bytes": 67804,
+      "preview": "dist/img/whiteout/sky/sky_storm.jpg",
+      "name": "폭풍설",
+      "pixels": [
+        2048,
+        1024
+      ]
+    },
+    {
+      "id": "tex_ice_clear",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_ice_clear.jpg",
+      "bytes": 70121,
+      "preview": "dist/img/whiteout/terrain/tex_ice_clear.jpg",
+      "name": "맑은 호수 얼음",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_ice_clear_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_ice_clear_normal.png",
+      "bytes": 673906,
+      "preview": "dist/img/whiteout/terrain/tex_ice_clear_normal.png",
+      "name": "맑은 호수 얼음 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_ice_snowy",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_ice_snowy.jpg",
+      "bytes": 72813,
+      "preview": "dist/img/whiteout/terrain/tex_ice_snowy.jpg",
+      "name": "눈 덮인 얼음",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_ice_snowy_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_ice_snowy_normal.png",
+      "bytes": 673906,
+      "preview": "dist/img/whiteout/terrain/tex_ice_snowy_normal.png",
+      "name": "눈 덮인 얼음 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_reedbed",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_reedbed.jpg",
+      "bytes": 83203,
+      "preview": "dist/img/whiteout/terrain/tex_reedbed.jpg",
+      "name": "갈대밭 바닥",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_reedbed_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_reedbed_normal.png",
+      "bytes": 612170,
+      "preview": "dist/img/whiteout/terrain/tex_reedbed_normal.png",
+      "name": "갈대밭 바닥 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_road",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_road.jpg",
+      "bytes": 72912,
+      "preview": "dist/img/whiteout/terrain/tex_road.jpg",
+      "name": "폐쇄 도로",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_road_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_road_normal.png",
+      "bytes": 532023,
+      "preview": "dist/img/whiteout/terrain/tex_road_normal.png",
+      "name": "폐쇄 도로 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_rock",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_rock.jpg",
+      "bytes": 76226,
+      "preview": "dist/img/whiteout/terrain/tex_rock.jpg",
+      "name": "설산 기반암",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_rock_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_rock_normal.png",
+      "bytes": 1303632,
+      "preview": "dist/img/whiteout/terrain/tex_rock_normal.png",
+      "name": "설산 기반암 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_snow_fresh",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_snow_fresh.jpg",
+      "bytes": 47666,
+      "preview": "dist/img/whiteout/terrain/tex_snow_fresh.jpg",
+      "name": "갓 내린 눈",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_snow_fresh_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_snow_fresh_normal.png",
+      "bytes": 525066,
+      "preview": "dist/img/whiteout/terrain/tex_snow_fresh_normal.png",
+      "name": "갓 내린 눈 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_snow_wind",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_snow_wind.jpg",
+      "bytes": 53284,
+      "preview": "dist/img/whiteout/terrain/tex_snow_wind.jpg",
+      "name": "바람결 눈",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_snow_wind_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_snow_wind_normal.png",
+      "bytes": 599149,
+      "preview": "dist/img/whiteout/terrain/tex_snow_wind_normal.png",
+      "name": "바람결 눈 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_trail",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_trail.jpg",
+      "bytes": 51221,
+      "preview": "dist/img/whiteout/terrain/tex_trail.jpg",
+      "name": "다져진 산길",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "tex_trail_normal",
+      "category": "terrain",
+      "path": "dist/img/whiteout/terrain/tex_trail_normal.png",
+      "bytes": 527011,
+      "preview": "dist/img/whiteout/terrain/tex_trail_normal.png",
+      "name": "다져진 산길 · 노멀",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "decal_blood",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/decal_blood.png",
+      "bytes": 4656,
+      "preview": "dist/img/whiteout/fx/decal_blood.png",
+      "name": "야생동물 흔적",
+      "pixels": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "decal_crack",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/decal_crack.png",
+      "bytes": 2242,
+      "preview": "dist/img/whiteout/fx/decal_crack.png",
+      "name": "얼음 균열",
+      "pixels": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "decal_footprint",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/decal_footprint.png",
+      "bytes": 1572,
+      "preview": "dist/img/whiteout/fx/decal_footprint.png",
+      "name": "겨울 부츠 발자국",
+      "pixels": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "decal_scorch",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/decal_scorch.png",
+      "bytes": 4026,
+      "preview": "dist/img/whiteout/fx/decal_scorch.png",
+      "name": "모닥불 그을음",
+      "pixels": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "fx_breath",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_breath.png",
+      "bytes": 2885,
+      "preview": "dist/img/whiteout/fx/fx_breath.png",
+      "name": "입김",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "fx_drift_4x1",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_drift_4x1.png",
+      "bytes": 6840,
+      "preview": "dist/img/whiteout/fx/fx_drift_4x1.png",
+      "name": "지면 눈보라",
+      "pixels": [
+        512,
+        128
+      ]
+    },
+    {
+      "id": "fx_ember",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_ember.png",
+      "bytes": 327,
+      "preview": "dist/img/whiteout/fx/fx_ember.png",
+      "name": "불티",
+      "pixels": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "fx_flame_8x4",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_flame_8x4.png",
+      "bytes": 196552,
+      "preview": "dist/img/whiteout/fx/fx_flame_8x4.png",
+      "name": "불꽃",
+      "pixels": [
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "fx_flare_red",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_flare_red.png",
+      "bytes": 7795,
+      "preview": "dist/img/whiteout/fx/fx_flare_red.png",
+      "name": "붉은 조명탄",
+      "pixels": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "fx_glow",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_glow.png",
+      "bytes": 2929,
+      "preview": "dist/img/whiteout/fx/fx_glow.png",
+      "name": "빛무리",
+      "pixels": [
+        128,
+        128
+      ]
+    },
+    {
+      "id": "fx_smoke_4x4",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_smoke_4x4.png",
+      "bytes": 44905,
+      "preview": "dist/img/whiteout/fx/fx_smoke_4x4.png",
+      "name": "연기",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "fx_snowflake",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/fx_snowflake.png",
+      "bytes": 1908,
+      "preview": "dist/img/whiteout/fx/fx_snowflake.png",
+      "name": "눈송이",
+      "pixels": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "ui_frost",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/ui_frost.png",
+      "bytes": 164906,
+      "preview": "dist/img/whiteout/fx/ui_frost.png",
+      "name": "화면 가장자리 서리",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "ui_wet",
+      "category": "fx",
+      "path": "dist/img/whiteout/fx/ui_wet.png",
+      "bytes": 142865,
+      "preview": "dist/img/whiteout/fx/ui_wet.png",
+      "name": "화면 가장자리 물기",
+      "pixels": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "grain",
+      "category": "materials",
+      "path": "dist/img/whiteout/materials/grain.jpg",
+      "bytes": 25358,
+      "preview": "dist/img/whiteout/materials/grain.jpg",
+      "name": "풍화된 나뭇결",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "needle",
+      "category": "materials",
+      "path": "dist/img/whiteout/materials/needle.png",
+      "bytes": 38975,
+      "preview": "dist/img/whiteout/materials/needle.png",
+      "name": "눈 덮인 가지",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "pine",
+      "category": "materials",
+      "path": "dist/img/whiteout/materials/pine.png",
+      "bytes": 36869,
+      "preview": "dist/img/whiteout/materials/pine.png",
+      "name": "원경 침엽수",
+      "pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "range",
+      "category": "materials",
+      "path": "dist/img/whiteout/materials/range.png",
+      "bytes": 21250,
+      "preview": "dist/img/whiteout/materials/range.png",
+      "name": "설산 원경",
+      "pixels": [
+        2048,
+        512
+      ]
+    },
+    {
+      "id": "action_auto",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_auto.svg",
+      "bytes": 317,
+      "preview": "dist/img/whiteout/icons/action_auto.svg",
+      "name": "자동 걷기",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_bench",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_bench.svg",
+      "bytes": 287,
+      "preview": "dist/img/whiteout/icons/action_bench.svg",
+      "name": "작업대",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_exit",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_exit.svg",
+      "bytes": 255,
+      "preview": "dist/img/whiteout/icons/action_exit.svg",
+      "name": "나가기",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_fire",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_fire.svg",
+      "bytes": 282,
+      "preview": "dist/img/whiteout/icons/action_fire.svg",
+      "name": "난로",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_fish",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_fish.svg",
+      "bytes": 263,
+      "preview": "dist/img/whiteout/icons/action_fish.svg",
+      "name": "낚시",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_hand",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_hand.svg",
+      "bytes": 308,
+      "preview": "dist/img/whiteout/icons/action_hand.svg",
+      "name": "상호작용",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_radio",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_radio.svg",
+      "bytes": 273,
+      "preview": "dist/img/whiteout/icons/action_radio.svg",
+      "name": "무전기",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_run",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_run.svg",
+      "bytes": 307,
+      "preview": "dist/img/whiteout/icons/action_run.svg",
+      "name": "달리기",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_scout",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_scout.svg",
+      "bytes": 322,
+      "preview": "dist/img/whiteout/icons/action_scout.svg",
+      "name": "정찰",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_sleep",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_sleep.svg",
+      "bytes": 276,
+      "preview": "dist/img/whiteout/icons/action_sleep.svg",
+      "name": "수면",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "action_stash",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/action_stash.svg",
+      "bytes": 264,
+      "preview": "dist/img/whiteout/icons/action_stash.svg",
+      "name": "수납함",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_battery",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_battery.svg",
+      "bytes": 282,
+      "preview": "dist/img/whiteout/icons/map_battery.svg",
+      "name": "부품 보급",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_fish",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_fish.svg",
+      "bytes": 271,
+      "preview": "dist/img/whiteout/icons/map_fish.svg",
+      "name": "낚시 지점",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_flag",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_flag.svg",
+      "bytes": 254,
+      "preview": "dist/img/whiteout/icons/map_flag.svg",
+      "name": "깃발",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_gear",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_gear.svg",
+      "bytes": 332,
+      "preview": "dist/img/whiteout/icons/map_gear.svg",
+      "name": "정비 지점",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_home",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_home.svg",
+      "bytes": 262,
+      "preview": "dist/img/whiteout/icons/map_home.svg",
+      "name": "거점",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_rose",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_rose.svg",
+      "bytes": 275,
+      "preview": "dist/img/whiteout/icons/map_rose.svg",
+      "name": "나침반 장미",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_shelter",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_shelter.svg",
+      "bytes": 252,
+      "preview": "dist/img/whiteout/icons/map_shelter.svg",
+      "name": "대피소",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_signal",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_signal.svg",
+      "bytes": 300,
+      "preview": "dist/img/whiteout/icons/map_signal.svg",
+      "name": "송신탑",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "map_wood",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/map_wood.svg",
+      "bytes": 290,
+      "preview": "dist/img/whiteout/icons/map_wood.svg",
+      "name": "땔감 지점",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_arrows",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_arrows.svg",
+      "bytes": 278,
+      "preview": "dist/img/whiteout/icons/mat_arrows.svg",
+      "name": "화살 묶음",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_fuel",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_fuel.svg",
+      "bytes": 268,
+      "preview": "dist/img/whiteout/icons/mat_fuel.svg",
+      "name": "연료",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_herb",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_herb.svg",
+      "bytes": 275,
+      "preview": "dist/img/whiteout/icons/mat_herb.svg",
+      "name": "약초",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_ration",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_ration.svg",
+      "bytes": 278,
+      "preview": "dist/img/whiteout/icons/mat_ration.svg",
+      "name": "비상식량",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_scrap",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_scrap.svg",
+      "bytes": 268,
+      "preview": "dist/img/whiteout/icons/mat_scrap.svg",
+      "name": "고철",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_skin",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_skin.svg",
+      "bytes": 271,
+      "preview": "dist/img/whiteout/icons/mat_skin.svg",
+      "name": "모피",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_trout_cooked",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_trout_cooked.svg",
+      "bytes": 297,
+      "preview": "dist/img/whiteout/icons/mat_trout_cooked.svg",
+      "name": "구운 송어",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_trout_raw",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_trout_raw.svg",
+      "bytes": 281,
+      "preview": "dist/img/whiteout/icons/mat_trout_raw.svg",
+      "name": "생송어",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_water",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_water.svg",
+      "bytes": 268,
+      "preview": "dist/img/whiteout/icons/mat_water.svg",
+      "name": "식수",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "mat_wood",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/mat_wood.svg",
+      "bytes": 269,
+      "preview": "dist/img/whiteout/icons/mat_wood.svg",
+      "name": "장작",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_antenna",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_antenna.svg",
+      "bytes": 278,
+      "preview": "dist/img/whiteout/icons/tool_antenna.svg",
+      "name": "예비 안테나",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_axe",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_axe.svg",
+      "bytes": 260,
+      "preview": "dist/img/whiteout/icons/tool_axe.svg",
+      "name": "도끼",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_battery",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_battery.svg",
+      "bytes": 283,
+      "preview": "dist/img/whiteout/icons/tool_battery.svg",
+      "name": "무전기 배터리",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_bow",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_bow.svg",
+      "bytes": 261,
+      "preview": "dist/img/whiteout/icons/tool_bow.svg",
+      "name": "활",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_liner",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_liner.svg",
+      "bytes": 271,
+      "preview": "dist/img/whiteout/icons/tool_liner.svg",
+      "name": "가죽 내피",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_rack",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_rack.svg",
+      "bytes": 273,
+      "preview": "dist/img/whiteout/icons/tool_rack.svg",
+      "name": "배낭 프레임",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_saw",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_saw.svg",
+      "bytes": 268,
+      "preview": "dist/img/whiteout/icons/tool_saw.svg",
+      "name": "활톱",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "tool_spikes",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/tool_spikes.svg",
+      "bytes": 287,
+      "preview": "dist/img/whiteout/icons/tool_spikes.svg",
+      "name": "아이젠",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_fatigue",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_fatigue.svg",
+      "bytes": 282,
+      "preview": "dist/img/whiteout/icons/vital_fatigue.svg",
+      "name": "피로",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_food",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_food.svg",
+      "bytes": 268,
+      "preview": "dist/img/whiteout/icons/vital_food.svg",
+      "name": "열량",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_load",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_load.svg",
+      "bytes": 266,
+      "preview": "dist/img/whiteout/icons/vital_load.svg",
+      "name": "짐 무게",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_stamina",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_stamina.svg",
+      "bytes": 244,
+      "preview": "dist/img/whiteout/icons/vital_stamina.svg",
+      "name": "기력",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_temperature",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_temperature.svg",
+      "bytes": 279,
+      "preview": "dist/img/whiteout/icons/vital_temperature.svg",
+      "name": "체온",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_water",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_water.svg",
+      "bytes": 275,
+      "preview": "dist/img/whiteout/icons/vital_water.svg",
+      "name": "수분",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "vital_wet",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/vital_wet.svg",
+      "bytes": 293,
+      "preview": "dist/img/whiteout/icons/vital_wet.svg",
+      "name": "젖은 정도",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "weather_cloud",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/weather_cloud.svg",
+      "bytes": 270,
+      "preview": "dist/img/whiteout/icons/weather_cloud.svg",
+      "name": "흐림",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "weather_day",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/weather_day.svg",
+      "bytes": 319,
+      "preview": "dist/img/whiteout/icons/weather_day.svg",
+      "name": "맑음",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "weather_night",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/weather_night.svg",
+      "bytes": 285,
+      "preview": "dist/img/whiteout/icons/weather_night.svg",
+      "name": "밤",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "weather_storm",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/weather_storm.svg",
+      "bytes": 293,
+      "preview": "dist/img/whiteout/icons/weather_storm.svg",
+      "name": "폭풍설",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "wild_hide",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/wild_hide.svg",
+      "bytes": 276,
+      "preview": "dist/img/whiteout/icons/wild_hide.svg",
+      "name": "벗긴 가죽",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "wild_meat",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/wild_meat.svg",
+      "bytes": 284,
+      "preview": "dist/img/whiteout/icons/wild_meat.svg",
+      "name": "고기",
+      "pixels": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "wild_warning",
+      "category": "icons",
+      "path": "dist/img/whiteout/icons/wild_warning.svg",
+      "bytes": 294,
+      "preview": "dist/img/whiteout/icons/wild_warning.svg",
+      "name": "야생동물 경고",
+      "pixels": [
+        24,
+        24
+      ]
+    }
+  ]
+}
