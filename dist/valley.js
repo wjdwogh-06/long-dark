@@ -118,6 +118,7 @@ function plant(){
  for(let t of ['box','sled','wood','flag','hole','bush'])lib[t]=supplyModel(t);
  plants={lib,rocks,far};
  for(let kind of ['pole','rail','reed','stake','cairn'])lib[kind]=trailProp(kind);
+ modelPlants(lib,far);
  let n=group(null);soft(n,[0,0,0],[.148,.012,.324],0xa1b4c7,10,.66,null,0,7);
  for(let j=0;j<92;j++){let g=group(world3);g.visible=false;g.batches=n.batches;g.radius=.4;steps.push(g)}
 }
@@ -229,6 +230,9 @@ function buildCabin(){
 let fireRing,wildFlame;
 function buildFire(){
  const n=fireRing=group(world3);n.visible=false;
+ if(GLB.prop_campfire){n.batches=glbBatches(GLB.prop_campfire,{scale:.85});wildFlame=group(n,0,.155,0);
+  for(let i of [0,1,2]){let flame=group(wildFlame);flame.rotation.y=i*PI/3;quad(flame,12,[[-.29,0,0],[.29,0,0],[.36,.66,0],[-.22,.66,0]],white)}
+  return}
  rod(n,[0,-.07,0],[0,.068,0],.39,.43,ink,10,15);
  for(let i=0;i<10;i++)geom(n,new T.IcosahedronGeometry(.154+.042*sin(i)),[sin(TAU*i/10)*.42,.09,cos(TAU*i/10)*.42],0x6e6872,10,[i,i*.81,0],[1,.86,1]);
  for(let i=0;i<5;i++){
@@ -335,6 +339,30 @@ function tessellate(n,inc){
  }}
  prepare(b);return {7:b}
 }
+// 3D 에셋 팩 모델로 나무·바위·덤불·길 소품을 바꾼다. 없는 모델은 절차적 모델 그대로.
+function modelPlants(lib,far){
+ const G=GLB,unit=(g,h)=>1/glbBounds(g).hi.y*(h||1);
+ // 나무: 높이를 1로 맞춰 두고 o.h(미터)로 키운다. LOD0 → LOD1 → 먼 거리 판자
+ const tree=id=>{let g=G[id];if(!g)return null;let sc=unit(g);return [glbBatches(g,{k:20,scale:sc}),glbBatches(g,{k:20,only:['tree_LOD1'],scale:sc}),far.batches]};
+ const kinds={spruce:[['nat_spruce_a',7.5],['nat_spruce_b',14],['nat_spruce_c',99]],pine:[['nat_pine_a',11],['nat_pine_b',99]],dead:[['nat_dead_a',9.5],['nat_dead_b',99]]};
+ for(let [kind,list] of Object.entries(kinds)){
+  let v=list.map(([id,top])=>[tree(id),top]).filter(([t])=>t);
+  if(v.length)lib[kind]={variants:v.map(([t])=>t),pick:o=>v.find(([,top])=>o.h<top)?.[0]||v[v.length-1][0]}
+ }
+ // 바위: 가장 넓은 폭을 1.5로 맞춰 예전 바위와 같은 크기 감각
+ let rocks=[['nat_rock_m',0],['nat_rock_l',0],['nat_rock_s',0],['nat_rock_m',2.1],['nat_rock_l',4.2]].filter(([id])=>G[id])
+  .map(([id,r])=>glbBatches(G[id],{rotY:r,scale:1.5/max(glbBounds(G[id]).size.x,glbBounds(G[id]).size.z)}));
+ if(rocks.length)plants.rocks=Array.from({length:5},(_,i)=>rocks[i%rocks.length]);
+ if(G.nat_bush_a){let a=glbBatches(G.nat_bush_a,{scale:unit(G.nat_bush_a,.9)}),b=G.nat_bush_b?glbBatches(G.nat_bush_b,{scale:unit(G.nat_bush_b,.9)}):a;lib.bush={variants:[a,b],pick:o=>(round(o.x*3+o.y)&1)?a:b}}
+ if(G.nat_reeds)lib.reed=glbBatches(G.nat_reeds,{scale:unit(G.nat_reeds)});
+ if(G.prop_pole)lib.pole=glbBatches(G.prop_pole);
+ if(G.prop_guardrail)lib.rail=glbBatches(G.prop_guardrail,{rotY:PI/2});
+ if(G.prop_stake)lib.stake=glbBatches(G.prop_stake);
+ if(G.prop_cairn)lib.cairn=mergeBatches(glbBatches(G.prop_cairn),G.prop_stake&&glbBatches(G.prop_stake,{at:[.05,.25,0]}));
+ if(G.prop_flag)lib.flag=glbBatches(G.prop_flag,{scale:unit(G.prop_flag)});
+ if(G.prop_woodpile)lib.wood=glbBatches(G.prop_woodpile,{scale:1.45/glbBounds(G.prop_woodpile).size.z});
+ if(G.prop_cache)lib.box=glbBatches(G.prop_cache);
+}
 function trailProp(k){
  let n=group(null);
  if(k==='pole'){
@@ -375,6 +403,7 @@ function updateWorld(c,dt){
  if(o.type==='rail'){n.rotation.order='YXZ';n.rotation.x=Math.atan2(height(o.x-sin(o.angle),o.y+cos(o.angle))-o.z,1)}
  n.scale.setScalar(o.h);n.center=o.h*.5;n.radius=max(o.h*.88,o.type==='pole'?8:3.24);n.o=o;
  let mesh=plants.lib[o.type];
+ if(mesh?.variants)mesh=mesh.pick(o);
  if(Array.isArray(mesh))n.lod=mesh;
  else n.batches=o.type==='rock'?plants.rocks[abs(round(o.x))%5]:mesh;
  n.updateMatrix();n.matrixAutoUpdate=false

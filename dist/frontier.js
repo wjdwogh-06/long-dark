@@ -66,8 +66,32 @@ function construct(b){
  cache(2.304,.838,.098,'stash');
  station(2.38,3.16,1.38,'bench');station(-1.32,4.40,1.37,'fire');station(.78,4.974,1.55,'signal');station(2.17,4.24,3.68,'rest',1);station(0,0,1.39,'exit')
  }else if(k==='fish'||k==='base'){
- let ice=k==='fish',w=ice?2.05:2.47,d=ice?4.17:5.03;
- boundary(w,d);covered(w,d,2.585);
+ let ice=k==='fish',w=ice?2.05:2.47,d=ice?4.17:5.03,M=GLB[ice?'bld_icehut':'bld_outpost'];
+ boundary(w,d);
+ if(M&&GLB.prop_stove_iron){
+ // 에셋 팩 건물(외벽·지붕·문·칠). 충돌벽은 boundary 그대로(모델 col_* 크기와 같다). 난로·구멍·침대는 모델의 pt_* 자리에.
+ const pt=nm=>{let t=M.byName[nm]?.t||V();return {x:t.x,y:-t.z}},paint={G:'paint_slate',K:'paint_ochre',D:'paint_slate'}[b.id];
+ n.batches=mergeBatches(n.batches,glbBatches(M,paint?{skip:['door',ice?'paint_oxide':'paint_cedar'],add:[paint]}:{skip:['door']}));
+ let dn=M.byName.door;b.door=group(n,dn.t.x,dn.t.y,dn.t.z);b.door.batches=glbBatches(M,{only:['door'],at:[-dn.t.x,-dn.t.y,-dn.t.z]});
+ b.panes=group(n);C(dn.t.x,.48,.12,.96);station(0,0,1.42,'exit');
+ // 바닥은 모델에 없어서(floor_main은 표시점) 판자 바닥을 깐다
+ {let f=M.byName.floor_main,sz=f?.extras.size_m||[w*2,.11,d];B(0,.015,f?-f.t.z:d/2,sz[0],.151,sz[2],pale,1)}
+ // 난로는 지붕 굴뚝(pt_smoke) 바로 아래에 둔다. pt_stove는 굴뚝과 0.6~0.75m 어긋나 있음
+ let p=pt('pt_smoke');p.y-=.151;let stove=group(n,p.x,0,-p.y);stove.batches=glbBatches(GLB.prop_stove_iron);
+ C(p.x,p.y,.62,.66);regLights(.475,d-.253,p.x,p.y-.4);station(p.x,p.y-.62,1.245,'fire');
+ b.flame=group(n,p.x,0,-p.y+.36);quad(b.flame,12,[[-.2,.36,0],[.2,.36,0],[.2,.7,0],[-.2,.7,0]],white);
+ B(.48,1.17,d-.28,.482,.083,.341);rod(n,[.48,1.21,-d+.25],[.48,1.405,-d+.25],.094,.077,0xffc874,6,8);
+ if(ice){
+  let f=pt('pt_fish'),hole=group(n,f.x,0,-f.y);
+  if(GLB.prop_icehole)hole.batches=glbBatches(GLB.prop_icehole);else{hole.batches=plants.lib.hole;hole.scale.setScalar(.276);hole.position.y=.08}
+  station(f.x,f.y,.52,'fish')
+ }else{
+  let q=pt('pt_bed'),cot=group(n,q.x,0,-q.y);
+  if(GLB.prop_cot)cot.batches=glbBatches(GLB.prop_cot);else soft(n,[q.x,.4,-q.y],[1,.4,2],olive,0,.45);
+  C(q.x,q.y,1,2);station(q.x-.35,q.y,.89,'rest')
+ }
+ }else{
+ covered(w,d,2.585);
  B(0,.015,d/2,w*2,.151,d,pale,1);
  for(let j=0;j<12;j++){
  let h=.146+j*.218;
@@ -97,7 +121,7 @@ function construct(b){
  }else{
  B(1.72,.26,3.30,1.09,.337,2.33);soft(n,[1.72,.514,-3.3],[1.1,.237,2.344],olive,0,.45);
  soft(n,[1.72,.66,-4.1],[.91,.15,.45],pelt,0,.62);C(1.72,3.30,1.1,2.3);station(1.33,3.2,.89,'rest')
- }
+ }}
  }else if(k==='cave'){
  boundary(2.67,13.35,2.67);
  for(let j=0;j<6;j++)for(let side of [-1,1]){

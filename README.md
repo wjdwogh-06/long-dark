@@ -45,7 +45,7 @@ python -m http.server 8000 --directory dist
 | `dist/img/whiteout/` | 2D 원본 106개. 표지·엔딩, 하늘, 지형, 효과, 배경 재질, 아이콘 |
 | `dist/asset-gallery/` | 한국어 도감, 모델별 미리보기, 치수·동작·맵 ID가 담긴 `catalog.json` |
 
-도감의 등산객 전신과 1인칭 팔은 별도 모델입니다. 게임에 붙일 때 카메라에는 `fp_arms.glb`를 사용합니다. 이 에셋 묶음은 도감에서 열 때 불러오며, 플레이 화면의 모델 연결은 별도 작업입니다.
+도감의 등산객 전신과 1인칭 팔은 별도 모델입니다. 게임 카메라에는 `fp_arms.glb`를 씁니다. 플레이 화면에는 늑대·토끼(동작 포함), 1인칭 팔과 활, 나무·바위·길 소품, 모닥불, 빙사 3곳과 초소 2곳이 연결되어 있습니다. 적용 현황과 모델 피드백은 [`docs/ASSETS.md`](docs/ASSETS.md)에 있습니다.
 
 ## 맵을 수정할 때
 
@@ -55,7 +55,8 @@ python -m http.server 8000 --directory dist
 | `dist/frontier.js` | 건물 형태와 출입구, 실내 충돌, 침대·난로·보관함·전리품 상호작용 |
 | `dist/atlas.js` | 지형도, 목적지 선택, 길을 따르는 경로 탐색 |
 | `dist/model.js` · `dist/game.js` | 생존 수치·상태(Condition), 진행 조건, 입력(터치·키보드)과 저장 |
-| `dist/wild.js` | 토끼·늑대 행동, 손 도구(돌·활·횃불), 몸싸움, 손질. 동물 모델 자리(`wolfT`, `rabbitT`) |
+| `dist/assets.js` | GLB 모델을 엔진 배치로 바꾸는 로더, 뼈대 애니메이션 샘플러. 불러올 모델 목록 `MODEL_FILES` |
+| `dist/wild.js` | 토끼·늑대 행동, 손 도구(돌·활·횃불), 1인칭 팔, 몸싸움, 손질 |
 | `dist/fishing.js` | 얼음낚시 미니게임, 어종·빙사별 비중 |
 
 게임 진입점은 `dist/index.html`입니다. 이미지와 텍스처는 `dist/img/`에, 함께 배포하는 Three.js의 라이선스는 `dist/THREE-LICENSE.txt`에 있습니다.

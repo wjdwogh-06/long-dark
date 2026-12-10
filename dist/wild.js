@@ -4,7 +4,7 @@
 // 늑대: 배회 → 냄새/시야로 감지 → 거리를 두고 따라옴(추적) → 돌진 → 몸싸움.
 //   불(모닥불 7m 안)·횃불·실내가 막아 주고, 활을 겨누면 오히려 돌진할 수 있다.
 // 모델은 임시 로우폴리. 나중에 사용자 3D 모델로 바꾼다(wolfT/rabbitT 자리).
-let fauna=[],shots=[],wildBuilt=false,wolfT,rabbitT,arrowT,stoneT,bloodT,minigame=null,drawing=0,drawHeld=false,useCool=0,threat=null,howlAt=0,struggleState=null,swing=0;
+let fauna=[],shots=[],wildBuilt=false,wolfT,rabbitT,arrowT,stoneT,bloodT,RIG={},CARC={},fpArms=null,minigame=null,drawing=0,drawHeld=false,useCool=0,threat=null,howlAt=0,struggleState=null,swing=0;
 const handName={none:'빈손',stone:'돌',bow:'활',torch:'횃불'},handIcon={none:'hand',stone:'stone',bow:'bow',torch:'torch'},useName={stone:'던지기',bow:'당기기',torch:'휘두르기'};
 
 function wildModels(){
@@ -26,7 +26,16 @@ function wildModels(){
  soft(r,[0,.17,.19],[.07,.07,.07],0xffffff,0,.8);
  arrowT=group(null);rod(arrowT,[0,0,.35],[0,0,-.35],.011,.011,0x8a6a45,3,5);box(arrowT,[0,0,.3],[.003,.05,.1],0xd24a26,3);box(arrowT,[0,0,-.37],[.02,.02,.05],0x9aa4ab,4);
  stoneT=group(null);soft(stoneT,[0,0,0],[.09,.075,.085],0x6d7075,10,.9,null,.1,6);
- bloodT=group(null);quad(bloodT,3,[[-.5,.03,-.4],[.5,.03,-.4],[.5,.03,.4],[-.5,.03,.4]],0x7d1a14,[0,1,0]);
+ bloodT=group(null);
+ if(pix.blood){installTexture(21,pix.blood,256);quad(bloodT,21,[[-.6,.03,-.6],[.6,.03,-.6],[.6,.03,.6],[-.6,.03,.6]],[.62,.06,.05],[0,1,0],[[0,0],[1,0],[1,1],[0,1]])}
+ else quad(bloodT,3,[[-.5,.03,-.4],[.5,.03,-.4],[.5,.03,.4],[-.5,.03,.4]],0x7d1a14,[0,1,0]);
+ // 에셋 팩 모델(있으면): 뼈대 동물, 사체(통째·손질 후), 화살
+ for(let [kind,id] of [['wolf','wolf'],['rabbit','hare']]){
+  if(GLB['ani_'+id])RIG[kind]=glbRig(GLB['ani_'+id]);
+  let c=GLB['carc_'+id];if(c)CARC[kind]={whole:glbBatches(c),done:glbBatches(c,{only:['butchered']})}
+ }
+ if(GLB.itm_arrow)arrowT={batches:glbBatches(GLB.itm_arrow,{rot:[-PI/2,0,0],at:[0,0,.36]})};
+ buildArms();
  wildBuilt=true
 }
 
@@ -46,11 +55,13 @@ function spawnWild(){
  }
 }
 function addAnimal(kind,x,y,home){
- let t=kind==='wolf'?wolfT:rabbitT,n=group(world3,x,groundAt(x,y),-y);
- n.batches=t.body.batches;n.radius=kind==='wolf'?1.6:.6;n.center=.4;n.cast=true;n.rotation.order='YXZ';
+ let t=kind==='wolf'?wolfT:rabbitT,n=group(world3,x,groundAt(x,y),-y),rig=RIG[kind];
+ n.radius=kind==='wolf'?1.6:.6;n.center=.4;n.cast=true;n.rotation.order='YXZ';
  let legs=[];
- if(kind==='wolf')for(let [lx,lz] of [[-.12,-.4],[.12,-.4],[-.12,.36],[.12,.36]]){let g=group(n,lx,.6,lz);g.batches=t.leg.batches;legs.push(g)}
- let a={kind,x,y,dir:Math.random()*TAU,home,state:'idle',timer:1+Math.random()*3,n,legs,phase:0,spd:0,hp:kind==='wolf'?2:1,tx:x,ty:y,cool:0};
+ if(rig){n.batches=rig.batches;n.joints=new Float32Array(16*rig.joints)}
+ else{n.batches=t.body.batches;if(kind==='wolf')for(let [lx,lz] of [[-.12,-.4],[.12,-.4],[-.12,.36],[.12,.36]]){let g=group(n,lx,.6,lz);g.batches=t.leg.batches;legs.push(g)}}
+ let a={kind,x,y,dir:Math.random()*TAU,home,state:'idle',timer:1+Math.random()*3,n,legs,rig,anim:rig?.state('idle'),phase:0,spd:0,hp:kind==='wolf'?2:1,tx:x,ty:y,cool:0};
+ if(rig)rig.update(a.anim,n.joints);
  fauna.push(a);return a
 }
 function respawn(a){
@@ -58,7 +69,8 @@ function respawn(a){
   let ang=Math.random()*TAU,rr=Math.random()*90,x=a.home.x+sin(ang)*rr,y=a.home.y+cos(ang)*rr;
   if(hypot(x-s.x,y-s.y)<120||blocked(x,y)||lake(x,y)<1.05)continue;
   Object.assign(a,{x,y,state:'idle',timer:2,hp:a.kind==='wolf'?2:1,gone:false,respawn:0,arrows:0,cool:0,spd:0});
-  a.n.rotation.z=0;if(a.blood){world3.remove(a.blood);a.blood=null}return
+  a.n.rotation.z=0;if(a.blood){world3.remove(a.blood);a.blood=null}
+  if(a.rig){a.n.batches=a.rig.batches;a.anim=a.rig.state('idle');a.carcAt=0}return
  }
 }
 
@@ -74,7 +86,10 @@ function wildStep(dt,now){
  threat=null;
  for(let a of fauna){
   let d=hypot(a.x-s.x,a.y-s.y);
-  if(a.state==='dead'){a.n.visible=!a.gone&&d<180;if(a.gone&&a.respawn&&s.t>a.respawn)respawn(a);continue}
+  if(a.state==='dead'){
+   a.n.visible=d<180;
+   if(a.rig&&a.carcAt){if(now<a.carcAt){a.rig.step(a.anim,dt);a.rig.update(a.anim,a.n.joints)}else if(CARC[a.kind]){a.carcAt=0;a.n.batches=a.gone?CARC[a.kind].done:CARC[a.kind].whole;a.n.position.y=groundAt(a.x,a.y)}}
+   if(a.gone&&a.respawn&&s.t>a.respawn)respawn(a);continue}
   if(d>420){a.n.visible=false;continue}
   (a.kind==='wolf'?wolfThink:rabbitThink)(a,dt,d,c,inside);
   if(screen)return;
@@ -85,7 +100,7 @@ function wildStep(dt,now){
  if(c.night>.7&&now>howlAt){
   howlAt=now+45+Math.random()*90;
   let w=fauna.filter(a=>a.kind==='wolf'&&a.state!=='dead').sort((p,q)=>dist(p,s)-dist(q,s))[0];
-  if(w&&dist(w,s)<800)howl(dist(w,s))
+  if(w&&dist(w,s)<800){howl(dist(w,s));if(w.state==='idle'||w.state==='roam'){w.state='idle';w.timer=3.6;w.howl=3.4}}
  }
 }
 function moveAnimal(a,dt){
@@ -97,8 +112,30 @@ function moveAnimal(a,dt){
  a.phase+=dt*(a.kind==='wolf'?sp*2.4:sp*4.6);
  let z=groundAt(a.x,a.y);
  if(a.kind==='rabbit'&&sp>0)z+=abs(sin(a.phase))*min(.25,sp*.05);
+ if(a.rig){
+  // 에셋 모델은 앞쪽이 +Z: 방향각을 그대로 쓰려면 PI−dir. 경사에 맞춰 살짝 기울인다.
+  a.n.position.set(a.x,groundAt(a.x,a.y),-a.y);a.n.rotation.y=PI-a.dir;
+  a.n.rotation.x=-Math.atan2(groundAt(a.x+sin(a.dir)*.6,a.y+cos(a.dir)*.6)-groundAt(a.x-sin(a.dir)*.6,a.y-cos(a.dir)*.6),1.2);
+  let [clip,ref]=animClip(a,sp);a.rig.play(a.anim,clip);a.rig.step(a.anim,dt,ref?clamp(sp/ref,.5,1.6):1);
+  if(a.n.visible)a.rig.update(a.anim,a.n.joints);
+  return
+ }
  a.n.position.set(a.x,z,-a.y);a.n.rotation.y=-a.dir;
  for(let i=0;i<a.legs.length;i++)a.legs[i].rotation.x=sin(a.phase+(i%2?PI:0)+(i>1?PI/2:0))*min(.8,sp*.13)
+}
+// 상태 → 동작 클립과 기준 속도(m/s, 이 속도일 때 클립을 원래 빠르기로 재생)
+function animClip(a,sp){
+ if(a.kind==='wolf'){
+  if(a.hurtT>0)return ['hit',0];
+  if(a.state==='charge')return [hypot(a.x-s.x,a.y-s.y)<4?'lunge':'run',9];
+  if(a.state==='flee')return ['flee',8];
+  if(a.state==='stalk')return sp>.1?['stalk',2.6]:['growl',0];
+  if(a.howl>0)return ['howl',0];
+  return sp>.1?['walk',1.6]:['idle',0]
+ }
+ if(a.state==='stun')return ['freeze',0];
+ if(a.state==='flee')return ['run',5.6];
+ return sp>.1?['hop',1.5]:['idle',0]
 }
 function okGround(a,x,y){
  if(x< -740||x>740||y< -590||y>890||shelter(x,y)||blocked(x,y))return false;
@@ -128,7 +165,7 @@ function rabbitThink(a,dt,d,c,inside){
 }
 
 function wolfThink(a,dt,d,c,inside){
- a.timer-=dt;
+ a.timer-=dt;if(a.hurtT>0)a.hurtT-=dt;if(a.howl>0)a.howl-=dt;
  let fire=s.camp?.fuel>0&&dist(s,s.camp)<7,torch=s.hand==='torch'&&s.torch>0;
  if(a.state==='flee'){a.spd=8;if(a.timer<=0){a.state='roam';a.timer=3}return}
  if(a.state==='roam'||a.state==='idle'){
@@ -230,7 +267,7 @@ function handUI(){
 function useDown(){
  if(!playing||screen||s.inside)return;
  let h=s.hand;
- if(h==='stone'){if(useCool>0)return;throwShot('stone',18);useCool=.85;tone(420,.08,.08,true);return}
+ if(h==='stone'){if(useCool>0)return;armsAct('fp_reach',.5);throwShot('stone',18);useCool=.85;tone(420,.08,.08,true);return}
  if(h==='bow'){
   if(!qty('arrows'))return toast('화살이 없어. 작업대에서 장작+고철로 만들 수 있어.');
   drawHeld=true;drawing=0;tone(300,.25,.06);
@@ -239,7 +276,7 @@ function useDown(){
   return
  }
  if(h==='torch'){
-  if(swing>0)return;swing=.6;tone(900,.25,.18,true);
+  if(swing>0)return;swing=.6;armsAct('fp_reach',.6);tone(900,.25,.18,true);
   for(let a of fauna)if(a.kind==='wolf'&&(a.state==='stalk'||a.state==='charge')&&dist(a,s)<11&&Math.random()<.7)scare(a,'횃불을 휘둘러 늑대를 물리쳤어!');
   return
  }
@@ -248,7 +285,7 @@ function useDown(){
 function useUp(){
  if(s?.hand!=='bow'||!drawHeld)return;
  drawHeld=false;
- if(drawing>.28&&qty('arrows')){adjustItem('arrows',-1);throwShot('arrow',14+30*min(1,drawing));tone(240,.12,.2,true);handUI();save()}
+ if(drawing>.28&&qty('arrows')){adjustItem('arrows',-1);throwShot('arrow',14+30*min(1,drawing));tone(240,.12,.2,true);handUI();save();armsAct('fp_bow_release',.5)}
  drawing=0
 }
 function throwShot(kind,speed){
@@ -292,11 +329,12 @@ function hitAnimal(a,o){
   else{a.state='charge';a.timer=6;a.tested=true;toast('화가 난 늑대가 달려든다!',1.8)}
   return
  }
- a.hp--;if(a.hp<=0)kill(a,'늑대를 쓰러뜨렸어. 손질하면 고기와 가죽 2장.');else scare(a,'화살을 맞은 늑대가 피를 흘리며 달아났어.')
+ a.hp--;if(a.hp<=0)kill(a,'늑대를 쓰러뜨렸어. 손질하면 고기와 가죽 2장.');else{scare(a,'화살을 맞은 늑대가 피를 흘리며 달아났어.');a.hurtT=.5}
 }
 function kill(a,msg){
- a.state='dead';a.spd=0;a.n.rotation.z=1.45;a.n.position.y+=a.kind==='wolf'?.25:.06;
- for(let g of a.legs)g.rotation.x=.3;
+ a.state='dead';a.spd=0;
+ if(a.rig){a.rig.play(a.anim,'death');a.carcAt=performance.now()/1000+1.35;a.n.rotation.x=0}
+ else{a.n.rotation.z=1.45;a.n.position.y+=a.kind==='wolf'?.25:.06;for(let g of a.legs)g.rotation.x=.3}
  if(!a.blood){a.blood=group(world3,a.x,groundAt(a.x,a.y),-a.y);a.blood.batches=bloodT.batches;a.blood.scale.setScalar(a.kind==='wolf'?1.4:.7)}
  if(msg)toast(msg,2.6)
 }
@@ -319,7 +357,8 @@ function harvest(i,t){
  let wolf=a.kind==='wolf';
  tick(s,t,'idle');if(s.ended)return endGame();
  s.meat=(s.meat||0)+a.meat;adjustItem('skin',wolf?2:1);s.gut=(s.gut||0)+(wolf?2:1);if(a.arrows)adjustItem('arrows',a.arrows);
- a.gone=true;a.n.visible=false;a.respawn=s.t+(s.endless?1440:2880);
+ a.gone=true;a.respawn=s.t+(s.endless?1440:2880);
+ if(CARC[a.kind]&&!a.carcAt)a.n.batches=CARC[a.kind].done;else if(!CARC[a.kind])a.n.visible=false;
  closeUI();save();handUI();
  toast('고기 '+a.meat+'토막·가죽·내장을 챙겼어.'+(loadKg(s)>capacity(s)?' 짐이 무거워 걸음이 느려졌어.':' 불에 구워 먹자.'),3)
 }
@@ -329,23 +368,24 @@ function wildOverlay(now){
  if(!playing||screen||!s||s.inside)return;
  let w=fx.canvas.width,h=fx.canvas.height,q=fx,u=min(w,h);
  q.save();
- if(s.hand==='stone'){
+ if(s.hand==='stone'&&fpArms)cross(q,w/2,h/2,8);
+ else if(s.hand==='stone'){
   q.fillStyle='#6c7178';q.strokeStyle='#2b3036';q.lineWidth=2;q.beginPath();q.ellipse(w*.64,h-u*.06,u*.07,u*.055,.4,0,TAU);q.fill();q.stroke();
   cross(q,w/2,h/2,8)
  }
  if(s.hand==='bow'){
   let pull=min(1,drawing),sway=drawing>1.4?(drawing-1.4)*u*.012:0,cx=w/2+sin(now*7)*sway,cy=h/2+cos(now*5.3)*sway;
   let bx=w*.66,by=h+u*.02;
-  q.strokeStyle='#5a3d27';q.lineWidth=u*.016;q.beginPath();q.moveTo(bx+u*.02,by-u*.42);q.quadraticCurveTo(bx-u*.12,by-u*.21,bx+u*.02,by);q.stroke();
+  if(!fpArms){q.strokeStyle='#5a3d27';q.lineWidth=u*.016;q.beginPath();q.moveTo(bx+u*.02,by-u*.42);q.quadraticCurveTo(bx-u*.12,by-u*.21,bx+u*.02,by);q.stroke();
   q.strokeStyle='#ddd';q.lineWidth=1.5;q.beginPath();q.moveTo(bx+u*.02,by-u*.42);q.lineTo(bx+u*.02+pull*u*.1,by-u*.21);q.lineTo(bx+u*.02,by);q.stroke();
-  if(drawHeld){q.strokeStyle='#8a6a45';q.lineWidth=3;q.beginPath();q.moveTo(bx+u*.02+pull*u*.1,by-u*.21);q.lineTo(bx-u*.17,by-u*.25);q.stroke()}
+  if(drawHeld){q.strokeStyle='#8a6a45';q.lineWidth=3;q.beginPath();q.moveTo(bx+u*.02+pull*u*.1,by-u*.21);q.lineTo(bx-u*.17,by-u*.25);q.stroke()}}
   cross(q,cx,cy,drawHeld?22-16*pull:12,drawHeld&&pull>=1?'#ff7437':'#fff')
  }
  if(s.hand==='torch'&&s.torch>0){
   let tx=w*.66+(swing>0?-sin(swing/.6*PI)*u*.25:0),ty=h-u*.06,f=1+.12*sin(now*13)+.08*sin(now*29);
-  q.strokeStyle='#4a3324';q.lineWidth=u*.03;q.beginPath();q.moveTo(tx+u*.05,h+4);q.lineTo(tx,ty-u*.12);q.stroke();
+  if(!fpArms){q.strokeStyle='#4a3324';q.lineWidth=u*.03;q.beginPath();q.moveTo(tx+u*.05,h+4);q.lineTo(tx,ty-u*.12);q.stroke();
   let g=q.createRadialGradient(tx,ty-u*.17,0,tx,ty-u*.17,u*.13*f);g.addColorStop(0,'rgba(255,245,200,.95)');g.addColorStop(.35,'rgba(255,140,40,.8)');g.addColorStop(1,'rgba(255,80,20,0)');
-  q.fillStyle=g;q.fillRect(tx-u*.2,ty-u*.35,u*.4,u*.36);
+  q.fillStyle=g;q.fillRect(tx-u*.2,ty-u*.35,u*.4,u*.36)}
   let glow=q.createRadialGradient(w*.8,h*.8,0,w*.8,h*.8,max(w,h)*.7);glow.addColorStop(0,'rgba(255,120,40,.13)');glow.addColorStop(1,'rgba(255,120,40,0)');q.fillStyle=glow;q.fillRect(0,0,w,h)
  }
  if(threat){
@@ -364,4 +404,46 @@ function howl(d){
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.linearRampToValueAtTime(v*.8,t+2.6);g.gain.exponentialRampToValueAtTime(.0001,t+3.6);
   o.connect(g);g.connect(master);o.start(t);o.stop(t+3.7)
  }catch{}
+}
+
+// ── 1인칭 팔(fp_arms.glb): 손에 무언가 들었을 때만 보인다. 활·돌·횃불은 손 소켓에 붙인다.
+function buildArms(){
+ let rig=GLB.fp_arms&&glbRig(GLB.fp_arms);if(!rig)return;
+ let n=group(world3);n.batches=rig.batches;n.joints=new Float32Array(16*rig.joints);n.visible=false;
+ let L=group(world3),R=group(world3);L.visible=R.visible=false;
+ let items={};
+ if(GLB.itm_bow)items.bow=glbBatches(GLB.itm_bow,{at:[0,-.4,0],scale:.55});
+ if(GLB.nat_rock_s)items.stone=glbBatches(GLB.nat_rock_s,{scale:.2});
+ let torch=group(null);rod(torch,[0,-.2,0],[0,.12,0],.016,.02,0x5a3d27,3,6);soft(torch,[0,.14,0],[.05,.07,.05],0x3a2a1e,0,.6);
+ soft(torch,[0,.22,0],[.07,.16,.07],0xffa040,6,.8);soft(torch,[0,.21,0],[.04,.1,.04],0xfff0b0,6,.8);items.torch=torch.batches;
+ fpArms={rig,n,L,R,items,st:rig.state('fp_idle'),act:0,hand:'',m:new T.Matrix4(),q:new T.Quaternion(),flip:new T.Quaternion().setFromAxisAngle(V(0,1,0),PI)};
+ rig.update(fpArms.st,n.joints)
+}
+function armsAct(clip,len){if(!fpArms)return;fpArms.rig.play(fpArms.st,clip);fpArms.act=len}
+function poseArms(dt,now){
+ if(!fpArms)return;
+ let h=playing&&!s.inside&&!screen&&s.hand!=='none'&&s.hand;
+ fpArms.n.visible=fpArms.L.visible=fpArms.R.visible=!!h;
+ if(!h)return;
+ let A=fpArms,st=A.st;
+ // 동작 고르기: 특별 동작 > 활 당기기 > 떨림 > 걷기·달리기·대기
+ A.act=max(0,A.act-dt);
+ if(A.act<=0){
+  let want=s.hand==='bow'&&drawHeld?'fp_bow_draw':s.core<35.3&&!moving?'fp_shiver':running?'fp_run':moving?'fp_walk':'fp_idle';
+  A.rig.play(st,want)
+ }
+ A.rig.step(st,dt);A.rig.update(st,A.n.joints);
+ // 카메라에 붙인다(모델 앞쪽 +Z를 카메라 앞쪽으로)
+ A.n.position.copy(cam.position);A.n.quaternion.copy(cam.quaternion).multiply(A.flip);
+ A.aim=clamp((A.aim||0)+(s.hand==='bow'&&drawHeld?dt:-dt)*3,0,1);
+ A.n.translateY(-.27-.04*A.aim);A.n.translateZ(.2+.17*A.aim);A.n.scale.setScalar(.9);
+ A.n.updateMatrixWorld(true);
+ // 손 소켓 = 팔 노드 × 관절 세계행렬 × 소켓
+ for(let [side,g,key] of [['hand_L_socket',A.L,s.hand==='bow'?'bow':''],['hand_R_socket',A.R,s.hand==='bow'?'':s.hand]]){
+  let sock=A.rig.byName[side];g.batches=(key&&A.items[key])||{};g.visible=!!key;
+  if(!key||!sock)continue;
+  A.m.multiplyMatrices(A.n.matrixWorld,A.rig.world[sock.i]);
+  A.m.decompose(g.position,g.quaternion,g.scale);
+  if(key==='bow'){g.rotateZ(-.25)}
+ }
 }
