@@ -15,7 +15,9 @@ const MODEL_FILES=[
 function loadModels(){
  // 2D 데칼(피 자국)도 같이 받는다. 실패해도 게임은 계속.
  let img=new Image;img.onload=()=>{pix.blood=img};img.src='img/whiteout/fx/decal_blood.png';
- return Promise.all(MODEL_FILES.map(p=>fetch('models/'+p+'.glb?v=33').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
+ // 아티팩트처럼 .glb를 바로 못 주는 곳에서는 window.GLB_PACK(base64 묶음)을 먼저 본다
+ const packed=id=>{let b=window.GLB_PACK?.[id];if(!b)return null;let s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return Promise.resolve(u.buffer)};
+ return Promise.all(MODEL_FILES.map(p=>(packed(p.split('/')[1])||fetch('models/'+p+'.glb?v=33').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}))
   .then(buf=>{GLB[p.split('/')[1]]=parseGLB(buf)}).catch(e=>console.warn('모델 불러오기 실패',p,e.message))))
 }
 function parseGLB(buf){
