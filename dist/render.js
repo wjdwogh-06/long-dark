@@ -7,8 +7,8 @@ function loadArt(){
  if(loadJob)return loadJob;
  return loadJob=Promise.all('range needle grain hand pine rescue'.split(' ').map(k=>new Promise((ok,fail)=>{
  let a=pix[k]=new Image;a.onload=ok;a.onerror=fail;a.src='img/'+k+'.webp'
- }))).then(()=>{
- finishTextures();makeHiker();buildCabin();detailLodge();terrain3();plant();buildFire();places.forEach(construct);
+ })).concat(loadModels())).then(()=>{
+ finishTextures();makeHiker();buildCabin();detailLodge();terrain3();plant();buildFire();places.forEach(construct);buildBridges();
  renderReady=true;
  }).catch(err=>{console.error(err);loadJob=null;throw err})
 }
@@ -63,6 +63,7 @@ function drawScene(c,now,dt){
  if(now>drawTime&&(s.fire&&dist(p,host)<13||p.camp?.fuel&&dist(p.camp,p)<52)){
  flame(now);updateTexture(12,coals);drawTime=now+.055
  }
+ poseArms(dt,now);
  world3.updateMatrixWorld();draws.length=0;collect(world3);
  if(gl)drawGL(c,now);else drawSoft(c,now);
  showStations()

@@ -70,7 +70,8 @@ function prepare(b){
  b.done=true;b.v=new Float32Array(b.v);b.i=new Uint16Array(b.i);
  if(gl){
  b.vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b.vb);gl.bufferData(gl.ARRAY_BUFFER,b.v,gl.STATIC_DRAW);
- b.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,b.i,gl.STATIC_DRAW)
+ b.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,b.i,gl.STATIC_DRAW);
+ if(b.s){b.s=new Float32Array(b.s);b.sb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b.sb);gl.bufferData(gl.ARRAY_BUFFER,b.s,gl.STATIC_DRAW)}
  }}
 function collect(n,inside=0,hero=false,shadow=false){
  if(!n.visible)return;
@@ -78,23 +79,27 @@ function collect(n,inside=0,hero=false,shadow=false){
  if(!frustum.intersectsSphere(sphere))return}
  inside=n.room??inside;hero=hero||n.hero;shadow=shadow||n.cast;
  for(let b of Object.values(n.batches||{})){
- prepare(b);draws.push({b,m:n.matrixWorld,inside,hero,shadow})
+ prepare(b);draws.push({b,m:n.matrixWorld,inside,hero,shadow,j:n.joints})
  }
  for(let a of n.children)collect(a,inside,hero,shadow)
 }
 const vertShader=`
 attribute vec3 pos,nor,col;
 attribute vec2 uv;
-uniform mat4 VP,M,LS;
-uniform float mat,storm,now,depthPass;
+attribute vec4 sj,sw;
+uniform mat4 VP,M,LS,B[16];
+uniform float mat,storm,now,depthPass,skin;
 varying vec3 w,n,c;
 varying vec2 t;
 varying vec4 sc;
 void main(){
- vec4 p=M*vec4(pos,1.);
+ vec4 lp=vec4(pos,1.);vec3 ln=nor;
+ if(skin>.5){mat4 S=B[int(sj.x)]*sw.x+B[int(sj.y)]*sw.y+B[int(sj.z)]*sw.z+B[int(sj.w)]*sw.w;lp=S*lp;ln=mat3(S)*nor;}
+ vec4 p=M*lp;
+ if(mat==20.)p.x+=pow(max(0.,lp.y),2.)*(.09+.34*storm)*sin(now*1.8+p.x*.17+p.z*.13);
  if(mat==2.)p.x+=pow(max(0.,pos.y),2.)*(.09+.34*storm)*sin(now*1.8+p.x*.17+p.z*.13);
  if(mat==16.)p.z+=uv.x*.094*sin(now*(6.+6.*storm)+uv.x*10.);
- w=p.xyz;n=normalize(mat3(M)*nor+vec3(.000001));c=col;t=vec2(uv.x,1.-uv.y);
+ w=p.xyz;n=normalize(mat3(M)*ln+vec3(.000001));c=col;t=vec2(uv.x,1.-uv.y);
  sc=LS*p;gl_Position=depthPass>.5?sc:VP*p;
 }`;
 const fragShader=`
@@ -198,10 +203,10 @@ function initGL(){
  let q=gl.createShader(type);gl.shaderSource(q,src);gl.compileShader(q);
  if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));
  gl.attachShader(program,q)}
- ['pos','nor','col','uv'].forEach((k,i)=>gl.bindAttribLocation(program,i,k));
+ ['pos','nor','col','uv','sj','sw'].forEach((k,i)=>gl.bindAttribLocation(program,i,k));
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
- for(let k of 'VP M LS mat storm now night gold room lit heat depthPass caster shadows tex detail sm player eye sun camp lightPos firePos origin'.split(' '))uniforms[k]=gl.getUniformLocation(program,k);
+ for(let k of 'VP M LS B mat storm now night gold room lit heat depthPass caster shadows tex detail sm player eye sun camp lightPos firePos origin skin'.split(' '))uniforms[k]=gl.getUniformLocation(program,k);
  for(let j=0;j<4;j++)gl.enableVertexAttribArray(j);
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER);
  shadowTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,1024,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
@@ -231,17 +236,22 @@ function drawGL(c,now){
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,pass?textures[3]:shadowTex);gl.activeTexture(gl.TEXTURE0);
  gl.bindFramebuffer(gl.FRAMEBUFFER,pass?fbo:null);gl.viewport(0,0,pass?1024:W,pass?1024:H);
  if(pass)gl.clearColor(1,1,1,1);else gl.clearColor(.39,.58,.73,1);
- gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);val('depthPass',pass);let previous;
- for(let {b,m,inside,hero,shadow:casts} of draws){
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);val('depthPass',pass);let previous,skinOn=0;val('skin',0);
+ for(let {b,m,inside,hero,shadow:casts,j} of draws){
  if(!pass&&hero)continue;
  if(pass&&(!casts||!hero&&dist(s,places[0])>12))continue;
  if(previous!==b){
  previous=b;gl.bindBuffer(gl.ARRAY_BUFFER,b.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);
- for(let j=0;j<4;j++)gl.vertexAttribPointer(j,j===3?2:3,gl.FLOAT,false,44,j*12);
+ for(let a=0;a<4;a++)gl.vertexAttribPointer(a,a===3?2:3,gl.FLOAT,false,44,a*12);
+ // 뼈대 모델: 관절 번호·가중치 버퍼를 4·5번 속성에 붙인다
+ if(b.sb){gl.bindBuffer(gl.ARRAY_BUFFER,b.sb);if(!skinOn){gl.enableVertexAttribArray(4);gl.enableVertexAttribArray(5)}gl.vertexAttribPointer(4,4,gl.FLOAT,false,32,0);gl.vertexAttribPointer(5,4,gl.FLOAT,false,32,16)}
+ if(!!b.sb!==!!skinOn){skinOn=b.sb?1:0;if(!skinOn){gl.disableVertexAttribArray(4);gl.disableVertexAttribArray(5)}val('skin',skinOn)}
  val('mat',b.k);gl.bindTexture(gl.TEXTURE_2D,textures[b.k]||textures[3])}
+ if(b.sb&&j)gl.uniformMatrix4fv(u.B,false,j);
  mat('M',m);val('room',inside);val('caster',+!!hero);
  gl.drawElements(gl.TRIANGLES,b.i.length,gl.UNSIGNED_SHORT,0)
- }}
+ }
+ if(skinOn){gl.disableVertexAttribArray(4);gl.disableVertexAttribArray(5);val('skin',0)}}
 }
 // Perspective-correct software rasterizer for browsers without WebGL.
 const cpu=new Float32Array(65539*9),cv=new T.Matrix4(),tempPoint=V();

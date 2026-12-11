@@ -66,8 +66,32 @@ function construct(b){
  cache(2.304,.838,.098,'stash');
  station(2.38,3.16,1.38,'bench');station(-1.32,4.40,1.37,'fire');station(.78,4.974,1.55,'signal');station(2.17,4.24,3.68,'rest',1);station(0,0,1.39,'exit')
  }else if(k==='fish'||k==='base'){
- let ice=k==='fish',w=ice?2.05:2.47,d=ice?4.17:5.03;
- boundary(w,d);covered(w,d,2.585);
+ let ice=k==='fish',w=ice?2.05:2.47,d=ice?4.17:5.03,M=GLB[ice?'bld_icehut':'bld_outpost'];
+ boundary(w,d);
+ if(M&&GLB.prop_stove_iron){
+ // 에셋 팩 건물(외벽·지붕·문·칠). 충돌벽은 boundary 그대로(모델 col_* 크기와 같다). 난로·구멍·침대는 모델의 pt_* 자리에.
+ const pt=nm=>{let t=M.byName[nm]?.t||V();return {x:t.x,y:-t.z}},paint={G:'paint_slate',K:'paint_ochre',D:'paint_slate'}[b.id];
+ n.batches=mergeBatches(n.batches,glbBatches(M,paint?{skip:['door',ice?'paint_oxide':'paint_cedar'],add:[paint]}:{skip:['door']}));
+ let dn=M.byName.door;b.door=group(n,dn.t.x,dn.t.y,dn.t.z);b.door.batches=glbBatches(M,{only:['door'],at:[-dn.t.x,-dn.t.y,-dn.t.z]});
+ b.panes=group(n);C(dn.t.x,.48,.12,.96);station(0,0,1.42,'exit');
+ // 바닥은 모델에 없어서(floor_main은 표시점) 판자 바닥을 깐다
+ {let f=M.byName.floor_main,sz=f?.extras.size_m||[w*2,.11,d];B(0,.015,f?-f.t.z:d/2,sz[0],.151,sz[2],pale,1)}
+ // 난로는 지붕 굴뚝(pt_smoke) 바로 아래에 둔다. pt_stove는 굴뚝과 0.6~0.75m 어긋나 있음
+ let p=pt('pt_smoke');p.y-=.151;let stove=group(n,p.x,0,-p.y);stove.batches=glbBatches(GLB.prop_stove_iron);
+ C(p.x,p.y,.62,.66);regLights(.475,d-.253,p.x,p.y-.4);station(p.x,p.y-.62,1.245,'fire');
+ b.flame=group(n,p.x,0,-p.y+.36);quad(b.flame,12,[[-.2,.36,0],[.2,.36,0],[.2,.7,0],[-.2,.7,0]],white);
+ B(.48,1.17,d-.28,.482,.083,.341);rod(n,[.48,1.21,-d+.25],[.48,1.405,-d+.25],.094,.077,0xffc874,6,8);
+ if(ice){
+  let f=pt('pt_fish'),hole=group(n,f.x,0,-f.y);
+  if(GLB.prop_icehole)hole.batches=glbBatches(GLB.prop_icehole);else{hole.batches=plants.lib.hole;hole.scale.setScalar(.276);hole.position.y=.08}
+  station(f.x,f.y,.52,'fish')
+ }else{
+  let q=pt('pt_bed'),cot=group(n,q.x,0,-q.y);
+  if(GLB.prop_cot)cot.batches=glbBatches(GLB.prop_cot);else soft(n,[q.x,.4,-q.y],[1,.4,2],olive,0,.45);
+  C(q.x,q.y,1,2);station(q.x-.35,q.y,.89,'rest')
+ }
+ }else{
+ covered(w,d,2.585);
  B(0,.015,d/2,w*2,.151,d,pale,1);
  for(let j=0;j<12;j++){
  let h=.146+j*.218;
@@ -97,7 +121,7 @@ function construct(b){
  }else{
  B(1.72,.26,3.30,1.09,.337,2.33);soft(n,[1.72,.514,-3.3],[1.1,.237,2.344],olive,0,.45);
  soft(n,[1.72,.66,-4.1],[.91,.15,.45],pelt,0,.62);C(1.72,3.30,1.1,2.3);station(1.33,3.2,.89,'rest')
- }
+ }}
  }else if(k==='cave'){
  boundary(2.67,13.35,2.67);
  for(let j=0;j<6;j++)for(let side of [-1,1]){
@@ -170,13 +194,17 @@ function construct(b){
  for(let j=-6;j<6;j++)B(j*9,.062,0,4,.009,.17,brass,3);
  cache(0,2.99,.053)
  }else if(k==='ship'){
- let old=group(n,0,.51,-8.6);old.rotation.x=.209;old.rotation.z=.054;
- soft(old,[0,1.18,0],[31.35,6.11,8.7],0x7d443b,10,.59,null,.037,20);
- box(old,[0,3.676,0],[23,.45,7.87],slate,4);box(old,[-5,5.864,0],[6.6,4.4,5.49],0xc4bda4,10);
- for(let i=0;i<4;i++)box(old,[-7.4+i*1.54,6.64,2.78],[1.14,1,.13],coal,4);
- rod(old,[3,3.7,0],[4,13.3,0],.21,.139,olive,4);
- box(old,[-5,8.112,0],[7.04,.164,5.7],cold,14);
- C(0,8,29,8.22);cache(0,0)
+ // 강을 내려오다 얼음에 갇힌 화물 바지선: 납작한 선체, 갑판 위 컨테이너와 드럼통, 선미 조타실
+ let old=group(n,0,.12,-8.6);old.rotation.x=.045;old.rotation.z=.07;
+ soft(old,[0,.75,0],[25.5,2.6,8.4],0x6f3f33,10,.42,null,.03,18);
+ box(old,[0,2.08,0],[24.2,.3,7.9],slate,4);box(old,[0,2.3,0],[24.4,.14,8.1],cold,14);
+ for(let u of [-1,1])box(old,[0,2.55,u*3.95],[24,.5,.18],0x5b3a30,4);
+ box(old,[-2.5,3.5,1.5],[6.06,2.44,2.44],0xae4c29,4);box(old,[-2.5,4.78,1.5],[6.1,.14,2.48],cold,14);
+ box(old,[4.2,3.5,-1.4],[6.06,2.44,2.44],0x3f6273,4);box(old,[4.2,4.78,-1.4],[6.1,.14,2.48],cold,14);
+ for(let i=0;i<6;i++)rod(old,[-8+i*.75,2.25,-2.6+(i%2)*.8],[-8+i*.75,3.15,-2.6+(i%2)*.8],.3,.3,i%3?0x3c5a3e:0xb76828,4,10);
+ box(old,[10.2,3.6,0],[3.4,2.9,4.2],0xc4bda4,10);for(let i=0;i<3;i++)box(old,[8.48,4.25,-1.2+i*1.2],[.05,.8,.9],coal,4);
+ box(old,[10.2,5.12,0],[3.7,.16,4.5],cold,14);rod(old,[11,5.2,0],[11,8.4,0],.08,.05,olive,4);
+ C(0,8,24.5,8.3);cache(0,0)
  }else if(k==='plane'){
  let g=group(n,0,1.09,-6.83);g.rotation.z=.24;g.rotation.x=-.195;
  soft(g,[0,0,0],[1.83,2.1,9.7],0xcc4925,4,.83);
@@ -190,9 +218,9 @@ function construct(b){
  }
 }
 // Each building retains a separate stove clock and inventory.
-const materialNames={scrap:'고철',fuel:'연료',skin:'가죽',herb:'약초',arrows:'화살',bottle:'물',wood:'장작',rations:'비상식량',fish:'생송어',cooked:'구운 송어'};
-const mass={scrap:.37,fuel:.48,skin:.42,herb:.06,arrows:.07,bottle:.45,wood:1.8,rations:.30,fish:.58,cooked:.44};
-const toolNames={axe:'도끼',saw:'톱',bow:'활',liner:'가죽 내피',spikes:'아이젠',rack:'배낭 프레임'};
+const materialNames={scrap:'고철',fuel:'연료',skin:'가죽',herb:'약초(마른 이끼)',arrows:'화살',bottle:'물',wood:'장작',rations:'비상식량',fish:'생선 토막',cooked:'구운 생선',meat:'날고기 토막',roast:'구운 고기',gut:'내장(미끼)',hooks:'낚싯바늘',torches:'횃불'};
+const mass={scrap:.37,fuel:.48,skin:.42,herb:.06,arrows:.07,bottle:.45,wood:1.8,rations:.30,fish:.5,cooked:.45,meat:.5,roast:.45,gut:.1,hooks:.02,torches:.4};
+const toolNames={axe:'도끼',saw:'톱',bow:'활',liner:'가죽 내피',spikes:'아이젠',rack:'배낭 프레임',hooks:'낚싯바늘',arrows:'화살'};
 function materialMass(s){return ['scrap','fuel','skin','herb','arrows'].reduce((v,k)=>v+(s.materials?.[k]||0)*mass[k],0)}
 const capacity=s=>s.tools?.rack?23:18;
 function qty(k){return s[k]??(s.materials[k]||0)}
@@ -204,6 +232,10 @@ function migrate(){
  s.collected={};s.v=3;s.base=0;s.loft=false;s.stoveBank={};s.materials={};s.tools={};s.found={};s.stashes={};
  s.target=next(s);toast('새 지형으로 옮겼어. 산장에서 기존 장비와 진행을 이어 가자.',4)
  }
+ // 3.1 생존 시스템 기본값(예전 저장 파일 호환)
+ s.cond??=100;s.aff||={bleed:0,sprain:0,poison:0};s.best||={};s.holes||={};
+ for(let [k,v] of [['meat',0],['roast',0],['gut',0],['hooks',2],['torches',1],['torch',0],['fishXP',0]])s[k]??=v;
+ if(!['none','stone','bow','torch'].includes(s.hand))s.hand='none';
  prefs.first=true;routeCache=null;lastProps=null
 }
 function openBase(b,cross){
@@ -216,7 +248,7 @@ function openBase(b,cross){
  if(first){s.visited=true;s.shelf=2;s.target=next(s)}
  sceneChange();save();hud();tone(260,.35,.4,true);
  if(first)panel('shelter','개울 산장',note('왼쪽 계단 위에 침대가 있습니다. 1층 오른쪽에 작업대와 수납함, 안쪽에 난로와 무전기가 있습니다.')+
- '<p>'+(s.endless?'호수 위의 빙사에서 송어를 낚고 외곽 초소를 오가며 겨울을 버티자.':'배터리는 남쪽 수송선에, 안테나는 북쪽 송신탑에 있다. 지도에서 길을 고르자.')+'</p>'+cta('산장 둘러보기','closeUI()'))
+ '<p>'+(s.endless?'호수 위의 빙사에서 송어를 낚고 외곽 초소를 오가며 겨울을 버티자.':'배터리는 남서쪽 호수의 얼어붙은 바지선에, 안테나는 북쪽 송신탑에 있다. 지도에서 길을 고르자.')+'</p>'+cta('산장 둘러보기','closeUI()'))
 }
 function outdoors(){
  s.inside=s.loft=false;if(s.target===s.base)s.target=next(s);
@@ -254,6 +286,7 @@ function currentAction(){
  let a=candidates().filter(p=>dist(p,s)<2.32&&priority(p)<3.26).sort((p,q)=>priority(p)-priority(q))[0];
  if(a)return {text:actions[a.kind][1],ico:actions[a.kind][0],fn:()=>useStation(a)};
  if(s.inside)return;
+ let w=wildAction();if(w)return w;
  if(s.camp?.fuel>0&&dist(s,s.camp)<2.42)return {ico:'fire',text:'모닥불',fn:campMenu};
  let b=tile(s.x,s.y).pois.find(p=>enclosed(p)&&dist(p,s)<2.2&&relAt(p,s.x,s.y).y<0);
  if(b)return {text:'들어가기',ico:'home',fn:()=>openBase(b,false)};
@@ -275,7 +308,7 @@ function useStation(p){
  return salvage(b.idx)
  }
  if(k==='stash')return storage(b.idx);
- if(k==='fish')return takeSite(4);
+ if(k==='fish')return startFishing(b);
  if(k==='scout'){s.scouted=true;save();atlas(true);return}
  if(k==='seat')return bunk(b);
  ({fire:stove,exit:leave,signal:radio,rest:bed,bench:craft})[k]()
@@ -310,22 +343,27 @@ function transfer(i,k,v){
  if(v<0&&k==='bottle'&&s.bottle>=4)return toast('물은 4병까지 들 수 있어.');
  adjustItem(k,-v);a[k]=(a[k]||0)+v;save();storage(i)
 }
-const blueprints={liner:[{skin:2,herb:1},'보온력 향상'],spikes:[{scrap:2,skin:1},'얼음 위 미끄러짐 감소'],rack:[{scrap:3},'최대 중량 23 kg']};
+// 도구는 한 번 만들면 끝, 소모품(give)은 만들 때마다 개수가 늘어난다.
+const blueprints={liner:[{skin:2,herb:1},'보온력 향상'],spikes:[{scrap:2,skin:1},'얼음 위 미끄러짐 감소'],rack:[{scrap:3},'최대 중량 23 kg'],
+ hooks:[{scrap:1},'낚싯바늘 2개 · 줄이 끊기면 하나 잃음',['hooks',2],15],arrows:[{wood:1,scrap:1},'화살 3개 · 토끼·늑대 사냥',['arrows',3],25]};
 function supplies(items){return Object.entries(items).map(([k,v])=>materialNames[k]+' ×'+v).join(' · ')}
 function materials(){return (supplies(s.materials)||'제작 재료 없음')+'<br>'+(Object.keys(s.tools).map(k=>toolNames[k]).join(' · ')||'도구 없음')}
 function craft(){
- panel('make','산장 작업대',note(materials())+Object.entries(blueprints).map(([k,[cost,help]])=>{
- let ok=Object.entries(cost).every(([i,x])=>qty(i)>=x);
- return row('cog',toolNames[k]+' · '+help,supplies(cost),"makeGear('"+k+"')",s.tools[k]?'보유':ok?'제작 · 35분':'재료 부족',s.tools[k]||!ok)
- }).join('')+note('차고지·벌목장·댐에서 고철을, 망루·추락기에서 가죽을 찾을 수 있습니다.'))
+ panel('make','산장 작업대',note(materials())+Object.entries(blueprints).map(([k,[cost,help,give,mins]])=>{
+ let ok=Object.entries(cost).every(([i,x])=>qty(i)>=x),own=!give&&s.tools[k];
+ return row(give?(k==='hooks'?'hook':'bow'):'cog',toolNames[k]+' · '+help,supplies(cost)+(give?' · 보유 '+qty(give[0]):''),"makeGear('"+k+"')",own?'보유':ok?'제작 · '+(mins||35)+'분':'재료 부족',own||!ok)
+ }).join('')+note('고철: 차고지·벌목장·댐·폐허 · 가죽: 망루·추락기·토끼·늑대 · 약초(마른 이끼): 땔감을 모을 때 가끔'))
 }
 function makeGear(k){
- for(let [item,n] of Object.entries(blueprints[k][0]))adjustItem(item,-n);
- s.tools[k]=true;tick(s,35,'idle');if(s.ended)return endGame();save();craft()
+ let [cost,,give,mins]=blueprints[k];
+ if(!Object.entries(cost).every(([i,x])=>qty(i)>=x))return;
+ for(let [item,n] of Object.entries(cost))adjustItem(item,-n);
+ if(give)adjustItem(give[0],give[1]);else s.tools[k]=true;
+ tick(s,mins||35,'idle');if(s.ended)return endGame();save();craft()
 }
 const rewards={
- yard:[{scrap:3,wood:1},'axe'],garage:[{scrap:3,fuel:2},'saw'],dam:[{scrap:4,fuel:1,rations:2}],
- plane:[{rations:3,skin:2,fuel:2}],lookout:[{arrows:3,skin:2,herb:2},'bow'],cave:[{herb:1,rations:1}],ruin:[{wood:1,scrap:1}]
+ yard:[{scrap:3,wood:1},'axe'],garage:[{scrap:3,fuel:2,hooks:2},'saw'],dam:[{scrap:4,fuel:1,rations:2,hooks:2}],
+ plane:[{rations:3,skin:2,fuel:2,herb:2}],lookout:[{arrows:5,skin:2,herb:2},'bow'],cave:[{herb:2,rations:1,torches:1}],ruin:[{wood:1,scrap:2,herb:1}]
 };
 function lootReady(b){
  if(b.idx===1||b.idx===2)return available(s,b.idx);
@@ -335,7 +373,7 @@ function salvage(i){
  let p=places[i],[loot,tool]=rewards[p.type];
  if(!lootReady(p))return;
  panel('loot',p.name,note(supplies(loot)+(tool?' · '+toolNames[tool]:''))+
- '<p>'+(tool==='bow'?'활과 화살은 수집 장비입니다. 이 버전에는 야생동물 사냥이 없습니다.':tool?'도구를 얻으면 나무를 더 빨리 자릅니다.':'산장에 옮기거나 길에서 사용할 수 있습니다.')+'</p>'+cta('챙기기 · 12분','gather('+i+')'))
+ '<p>'+(tool==='bow'?'활은 손 도구로 골라 쓴다. 누르고 있으면 당기고, 떼면 쏜다. 토끼는 한 발, 늑대는 두 발.':tool?'도구를 얻으면 나무를 더 빨리 자릅니다.':'산장에 옮기거나 길에서 사용할 수 있습니다.')+'</p>'+cta('챙기기 · 12분','gather('+i+')'))
 }
 function gather(i){
  let b=places[i],[loot,tool]=rewards[b.type];
@@ -347,4 +385,23 @@ function gather(i){
 }
 function fuelStove(){
  s.materials.fuel--;s.fire+=96;tick(s,3,'idle');if(s.ended)return endGame();save();stove()
+}
+
+// 닫힌 도로가 강 협곡을 건너는 다리: 철제 트러스 난간, 눈 덮인 나무 상판, 콘크리트 교각
+function buildBridges(){
+ for(let g of bridges){
+  let P=g.pts,m=P[floor(P.length/2)],n=group(world3,m.x,0,-m.y);n.center=g.deck;n.radius=hypot(P[0].x-P[P.length-1].x,P[0].y-P[P.length-1].y)/2+20;
+  for(let k=0;k<P.length-1;k++){
+   let a=P[k],b=P[k+1],cx=(a.x+b.x)/2-m.x,cy=(a.y+b.y)/2-m.y,len=hypot(b.x-a.x,b.y-a.y),yaw=Math.atan2(b.x-a.x,-(b.y-a.y)),nx=(b.y-a.y)/len,ny=-(b.x-a.x)/len,d=g.deck;
+   box(n,[cx,d-.32,-cy],[6.4,.42,len+.06],0x6b5546,1,[0,yaw,0]);
+   box(n,[cx,d-.08,-cy],[6.2,.08,len+.06],0xeef4f6,14,[0,yaw,0]);
+   for(let u of [-1,1]){
+    box(n,[cx+nx*3.25*u,d+.62,-(cy+ny*3.25*u)],[.12,.1,len+.04],0x3c444c,4,[0,yaw,0]);
+    box(n,[cx+nx*3.25*u,d+1.12,-(cy+ny*3.25*u)],[.16,.14,len+.04],0x3c444c,4,[0,yaw,0]);
+    box(n,[cx+nx*3.25*u,d+1.21,-(cy+ny*3.25*u)],[.2,.06,len+.04],0xeef4f6,14,[0,yaw,0]);
+    if(k%2===0)rod(n,[a.x-m.x+nx*3.25*u,d-.1,-(a.y-m.y+ny*3.25*u)],[a.x-m.x+nx*3.25*u,d+1.2,-(a.y-m.y+ny*3.25*u)],.07,.07,0x3c444c,4,6)
+   }
+   if(k%6===3){let gnd=surface(a.x,a.y);if(d-gnd>2.5)for(let u of [-1,1])rod(n,[a.x-m.x+nx*2.2*u,gnd-1,-(a.y-m.y+ny*2.2*u)],[a.x-m.x+nx*2.2*u,d-.5,-(a.y-m.y+ny*2.2*u)],.55,.5,0x7d828c,10,10)}
+  }
+ }
 }
